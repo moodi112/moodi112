@@ -21,14 +21,12 @@ suite("payment transactions on isolated MySQL", () => {
     databaseName = `omanevents_payment_test_${randomBytes(6).toString("hex")}`;
     await admin.query(`CREATE DATABASE \`${databaseName}\``);
     await admin.query(`USE \`${databaseName}\``);
-    // Reuse the repository's DDL, then supply existing schema fields whose
-    // migrations predate this patch but are missing from the tracked history.
+    // Build the schema from the repository's migrations.
     for (const file of (await readdir("drizzle")).filter(f => /^\d+.*\.sql$/.test(f)).sort()) {
       for (const statement of (await readFile(`drizzle/${file}`, "utf8")).split("--> statement-breakpoint")) {
         if (statement.trim()) await admin.query(statement);
       }
     }
-    await admin.query("ALTER TABLE events ADD avg_rating DECIMAL(3,1), ADD review_count INT DEFAULT 0");
     url.pathname = `/${databaseName}`;
     vi.stubEnv("DATABASE_URL", url.toString());
     vi.stubEnv("CHECKOUT_ENABLED", "true");

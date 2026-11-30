@@ -22,7 +22,6 @@ import { Link, useLocation, useParams, useSearch } from "wouter";
 import Navigation from "../components/Navigation";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { useAuth } from "../_core/hooks/useAuth";
-import { getLoginUrl } from "@/const";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useOfflineStatus } from "../hooks/useOfflineStatus";
 import { enqueueOrder } from "../lib/checkoutQueue";
@@ -49,7 +48,7 @@ export default function Checkout() {
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [paymentMethod, setPaymentMethod] = useState<"card" | "apple_pay" | "google_pay">("card");
-  const { user, isAuthenticated } = useAuth();
+  const { user } = useAuth();
 
   // Pre-fill form from logged-in user
   useEffect(() => {
@@ -107,19 +106,23 @@ export default function Checkout() {
   };
 
   const totalTickets = Object.values(tierQty).reduce((s, q) => s + q, 0);
-  const subtotal = Object.entries(tierQty).reduce((sum, [tierId, qty]) => {
+  // Mirror the server's pricing (server/db.ts createCheckoutOrder) exactly, in
+  // baisas, so the total shown is the total charged.
+  const subtotalBaisas = Object.entries(tierQty).reduce((sum, [tierId, qty]) => {
     const tier = tiers.find((t) => t.id === Number(tierId));
-    return sum + (Number(tier?.price ?? 0) * qty);
+    return sum + Math.round(Number(tier?.price ?? 0) * 1000) * qty;
   }, 0);
-  const SERVICE_FEE_RATE = 0.03;
-  const discount = promoApplied
-    ? promoApplied.type === "percentage"
-      ? subtotal * (promoApplied.discount / 100)
-      : promoApplied.discount
+  const discountBaisas = promoApplied
+    ? Math.min(
+        subtotalBaisas,
+        promoApplied.type === "percent"
+          ? Math.round((subtotalBaisas * promoApplied.discount) / 100)
+          : Math.round(promoApplied.discount * 1000),
+      )
     : 0;
-  const discountedSubtotal = Math.max(0, subtotal - discount);
-  const serviceFee = discountedSubtotal > 0 ? discountedSubtotal * SERVICE_FEE_RATE : 0;
-  const total = discountedSubtotal + serviceFee;
+  const subtotal = subtotalBaisas / 1000;
+  const discount = discountBaisas / 1000;
+  const total = (subtotalBaisas - discountBaisas) / 1000;
 
   const handleApplyPromo = async () => {
     if (!promoCode.trim()) return;
@@ -149,11 +152,8 @@ export default function Checkout() {
       return;
     }
     if (!validateForm()) return;
-    if (!isAuthenticated) {
-      sessionStorage.setItem("checkout_return", window.location.pathname + window.location.search);
-      window.location.href = getLoginUrl();
-      return;
-    }
+    // Guests can pay without an account: the server issues a signed,
+    // order-scoped checkout cookie (see server/checkoutAccess.ts).
     setStep(2);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -619,12 +619,6 @@ export default function Checkout() {
                   <div className="flex justify-between text-sm">
                     <span className="text-green-400">{t.checkout_discount}</span>
                     <span className="text-green-400">-{discount.toFixed(3)} {t.common_omr}</span>
-                  </div>
-                )}
-                {serviceFee > 0 && (
-                  <div className="flex justify-between text-sm">
-                    <span className="text-white/50">{t.checkout_service_fee || "Service Fee (3%)"}</span>
-                    <span className="text-white/60">{serviceFee.toFixed(3)} {t.common_omr}</span>
                   </div>
                 )}
                 <div className="flex justify-between font-bold text-base pt-2 border-t border-white/5">

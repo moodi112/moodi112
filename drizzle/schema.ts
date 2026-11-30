@@ -1,5 +1,6 @@
 import {
   boolean,
+  customType,
   decimal,
   index,
   int,
@@ -10,6 +11,28 @@ import {
   timestamp,
   varchar,
 } from "drizzle-orm/mysql-core";
+
+/**
+ * JSON column that tolerates double-encoded values. Older seed scripts stored
+ * arrays as JSON strings (e.g. "[\"Music\"]"), which the driver returns as
+ * a string; decode until we reach the real value.
+ */
+const tolerantJson = <T>(name: string) =>
+  customType<{ data: T; driverData: unknown }>({
+    dataType: () => "json",
+    toDriver: value => JSON.stringify(value),
+    fromDriver: value => {
+      let v = value;
+      for (let i = 0; i < 3 && typeof v === "string"; i++) {
+        try {
+          v = JSON.parse(v);
+        } catch {
+          break;
+        }
+      }
+      return v as T;
+    },
+  })(name);
 
 // ─── Users ────────────────────────────────────────────────────────────────────
 export const users = mysqlTable("users", {
@@ -42,7 +65,7 @@ export const venues = mysqlTable("venues", {
   lng: decimal("lng", { precision: 10, scale: 7 }),
   imageUrl: varchar("image_url", { length: 500 }),
   capacity: int("capacity"),
-  amenities: json("amenities").$type<string[]>(),
+  amenities: tolerantJson<string[]>("amenities"),
   parkingInfo: text("parking_info"),
   parkingInfoAr: text("parking_info_ar"),
   isActive: boolean("is_active").default(true),
@@ -75,15 +98,15 @@ export const events = mysqlTable("events", {
   doorsOpen: varchar("doors_open", { length: 20 }),
   imageUrl: varchar("image_url", { length: 500 }),
   videoUrl: varchar("video_url", { length: 500 }),
-  galleryUrls: json("gallery_urls").$type<string[]>(),
-  artistLineup: json("artist_lineup").$type<{ name: string; role: string }[]>(),
-  schedule: json("schedule").$type<{ time: string; act: string; actAr?: string }[]>(),
-  whatToExpect: json("what_to_expect").$type<{ en: string; ar: string }[]>(),
+  galleryUrls: tolerantJson<string[]>("gallery_urls"),
+  artistLineup: tolerantJson<{ name: string; role: string }[]>("artist_lineup"),
+  schedule: tolerantJson<{ time: string; act: string; actAr?: string }[]>("schedule"),
+  whatToExpect: tolerantJson<{ en: string; ar: string }[]>("what_to_expect"),
   dressCode: varchar("dress_code", { length: 255 }),
   dressCodeAr: varchar("dress_code_ar", { length: 255 }),
   agePolicy: varchar("age_policy", { length: 255 }),
   agePolicyAr: varchar("age_policy_ar", { length: 255 }),
-  faqs: json("faqs").$type<{ q: string; a: string; qAr?: string; aAr?: string }[]>(),
+  faqs: tolerantJson<{ q: string; a: string; qAr?: string; aAr?: string }[]>("faqs"),
   refundPolicy: text("refund_policy"),
   refundPolicyAr: text("refund_policy_ar"),
   organizerName: varchar("organizer_name", { length: 255 }),
@@ -100,8 +123,8 @@ export const events = mysqlTable("events", {
   isSustainable: boolean("is_sustainable").default(false),
   status: mysqlEnum("status", ["draft", "upcoming", "live", "sold_out", "cancelled", "past"]).default("upcoming"),
   language: mysqlEnum("language", ["en", "ar", "both"]).default("both"),
-  categories: json("categories").$type<string[]>(),
-  tags: json("tags").$type<string[]>(),
+  categories: tolerantJson<string[]>("categories"),
+  tags: tolerantJson<string[]>("tags"),
   metaTitle: varchar("meta_title", { length: 255 }),
   metaDescription: varchar("meta_description", { length: 500 }),
   avgRating: decimal("avg_rating", { precision: 3, scale: 1 }),

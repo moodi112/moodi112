@@ -9,6 +9,17 @@ import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
 
+// Optional Umami analytics: loads only when both variables are set at build time.
+const analyticsSrc = import.meta.env.VITE_ANALYTICS_SCRIPT_URL as string | undefined;
+const analyticsSiteId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID as string | undefined;
+if (analyticsSrc && analyticsSiteId) {
+  const script = document.createElement("script");
+  script.defer = true;
+  script.src = analyticsSrc;
+  script.dataset.websiteId = analyticsSiteId;
+  document.head.appendChild(script);
+}
+
 const queryClient = new QueryClient();
 
 const redirectToLoginIfUnauthorized = (error: unknown) => {
