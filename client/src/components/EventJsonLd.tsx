@@ -65,7 +65,7 @@ interface EventJsonLdProps {
   }>;
 }
 
-const DEFAULT_OG_IMAGE = "https://omanevents.live/manus-storage/og-default-v2_8215a830.png";
+const DEFAULT_OG_IMAGE = "https://omanevents.live/og-default.png";
 
 export default function EventJsonLd({ event, tiers = [] }: EventJsonLdProps) {
   const pageUrl = `https://omanevents.live/events/${event.slug}`;

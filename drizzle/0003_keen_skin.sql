@@ -1,1 +1,0 @@
-ALTER TABLE `orders` ADD `thawani_session_id` varchar(255);

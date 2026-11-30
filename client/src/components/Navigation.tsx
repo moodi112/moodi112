@@ -9,7 +9,7 @@ import SearchAutocomplete from "./SearchAutocomplete";
 import NotificationBell from "./NotificationBell";
 import { trpc } from "@/lib/trpc";
 
-const LOGO_URL = "/manus-storage/oman-events-logo-transparent_0b766178.png";
+const LOGO_URL = "/logo.svg";
 
 export default function Navigation() {
   const { t, language, setLanguage, isRTL } = useLanguage();

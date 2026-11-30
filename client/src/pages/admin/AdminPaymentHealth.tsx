@@ -327,10 +327,10 @@ export default function AdminPaymentHealth() {
                 </p>
                 <ol className="space-y-2.5 text-sm text-white/70">
                   {[
-                    <>Set <code className="bg-white/10 px-1.5 py-0.5 rounded text-amber-200">THAWANI_MODE=live</code> in Settings → Secrets</>,
+                    <>Set <code className="bg-white/10 px-1.5 py-0.5 rounded text-amber-200">THAWANI_MODE=live</code> in the Railway service variables</>,
                     <>Set <code className="bg-white/10 px-1.5 py-0.5 rounded text-amber-200">THAWANI_SECRET_KEY</code> to your live secret key from Thawani portal</>,
                     <>Set <code className="bg-white/10 px-1.5 py-0.5 rounded text-amber-200">THAWANI_PUBLISHABLE_KEY</code> to your live publishable key</>,
-                    "Click Publish in the Manus Management UI to redeploy",
+                    "Redeploy the service on Railway",
                     "Open this page and confirm the badge shows Live — Healthy",
                     "Buy one low-price ticket using your own card",
                     <>Confirm <code className="bg-white/10 px-1 rounded">/payment/success</code> shows Payment Confirmed</>,

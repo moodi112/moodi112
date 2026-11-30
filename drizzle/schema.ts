@@ -1,6 +1,7 @@
 import {
   boolean,
   decimal,
+  index,
   int,
   json,
   mysqlEnum,
@@ -187,8 +188,10 @@ export const orders = mysqlTable("orders", {
   smsChannel: varchar("sms_channel", { length: 20 }),
   /** Whether the user has enabled 24-hour pre-event reminder */
   reminderEnabled: boolean("reminder_enabled").default(false),
-  /** Heartbeat cron task UID for the 24-hour reminder job */
+  /** Legacy: Manus Heartbeat task UID (unused; kept so old data imports cleanly) */
   scheduleCronTaskUid: varchar("schedule_cron_task_uid", { length: 65 }),
+  /** When the 24-hour reminder was sent (null = not yet). */
+  reminderSentAt: timestamp("reminder_sent_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
 });
@@ -395,3 +398,21 @@ export const contactSubmissions = mysqlTable("contact_submissions", {
 });
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
 export type InsertContactSubmission = typeof contactSubmissions.$inferInsert;
+
+// ─── Email sign-in codes ──────────────────────────────────────────────────────
+// One row per one-time code sent by email. Only a hash of the code is stored.
+export const loginCodes = mysqlTable(
+  "login_codes",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    email: varchar("email", { length: 320 }).notNull(),
+    codeHash: varchar("code_hash", { length: 64 }).notNull(),
+    attempts: int("attempts").default(0).notNull(),
+    expiresAt: timestamp("expires_at").notNull(),
+    consumedAt: timestamp("consumed_at"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [index("login_codes_email_idx").on(t.email, t.createdAt)],
+);
+
+export type LoginCode = typeof loginCodes.$inferSelect;

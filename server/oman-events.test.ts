@@ -24,7 +24,7 @@ function createUserCtx(): TrpcContext {
       openId: "test-user-open-id",
       name: "Test User",
       email: "test@example.com",
-      loginMethod: "manus",
+      loginMethod: "email",
       role: "user",
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -45,7 +45,7 @@ function createAdminCtx(): TrpcContext {
       openId: "admin-open-id",
       name: "Admin User",
       email: "admin@omanevents.live",
-      loginMethod: "manus",
+      loginMethod: "email",
       role: "admin",
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -1109,7 +1109,7 @@ describe("admin.getDeliveryStatus", () => {
     if (!orderId) return;
     const userCaller = appRouter.createCaller({
       user: { id: 99, openId: "user-99", role: "user", name: "User", email: "u@test.com",
-        loginMethod: "manus", createdAt: new Date(), updatedAt: new Date(), lastSignedIn: new Date() },
+        loginMethod: "email", createdAt: new Date(), updatedAt: new Date(), lastSignedIn: new Date() },
       req: {} as any, res: {} as any,
     });
     await expect(userCaller.admin.getDeliveryStatus({ orderId })).rejects.toThrow();

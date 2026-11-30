@@ -424,7 +424,6 @@ function makeTransport() {
     port,
     secure: port === 465,
     auth: { user, pass },
-    tls: { rejectUnauthorized: false },
   });
 }
 
@@ -499,4 +498,81 @@ export function buildGoogleCalendarUrl(params: {
       `Tickets for ${params.title} — omanevents.live`,
   });
   return `https://calendar.google.com/calendar/render?${qs.toString()}`;
+}
+
+// ─── Sign-in code email ──────────────────────────────────────────────────────
+
+export async function sendLoginCodeEmail(params: {
+  toEmail: string;
+  code: string;
+  lang?: "en" | "ar";
+}): Promise<SendEmailResult> {
+  const { toEmail, code } = params;
+  const ar = params.lang === "ar";
+  const from = process.env.SMTP_FROM ?? "Oman Events <tickets@omanevents.live>";
+  const subject = ar ? `رمز الدخول إلى عُمان إيفنتس: ${code}` : `Your Oman Events sign-in code: ${code}`;
+  const intro = ar
+    ? "استخدم هذا الرمز لتسجيل الدخول. صالح لمدة 10 دقائق."
+    : "Use this code to sign in. It expires in 10 minutes.";
+  const ignore = ar
+    ? "إذا لم تطلب هذا الرمز، يمكنك تجاهل هذه الرسالة."
+    : "If you didn't ask for this code, you can ignore this email.";
+  const dir = ar ? "rtl" : "ltr";
+  const html = `<!doctype html><html dir="${dir}"><body style="margin:0;background:#0b0b0f;font-family:Inter,Arial,sans-serif;color:#f5f5f5">
+<div style="max-width:440px;margin:0 auto;padding:40px 24px;text-align:center">
+<p style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#c9a227;margin:0 0 24px">Oman Events</p>
+<p style="font-size:16px;line-height:1.5;margin:0 0 24px">${intro}</p>
+<p style="font-size:36px;font-weight:700;letter-spacing:.3em;margin:0 0 24px;font-family:'SFMono-Regular',Menlo,monospace">${code}</p>
+<p style="font-size:13px;color:#9a9aa5;margin:0">${ignore}</p>
+</div></body></html>`;
+  const text = `${intro}\n\n${code}\n\n${ignore}`;
+
+  const transport = makeTransport();
+  if (!transport) {
+    // Without SMTP nobody could sign in in production, and the code must not
+    // end up in production logs.
+    if (process.env.NODE_ENV === "production") {
+      console.error("[EmailService] SMTP is not configured; cannot send sign-in code");
+      return { success: false, error: "SMTP not configured" };
+    }
+    console.log(`\n[EmailService] SIMULATED sign-in code for ${toEmail}: ${code}\n`);
+    return { success: true, messageId: `sim-${Date.now()}`, simulated: true };
+  }
+
+  try {
+    const info = await transport.sendMail({ from, to: toEmail, subject, text, html });
+    return { success: true, messageId: info.messageId };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error(`[EmailService] Sign-in code failed: ${msg}`);
+    return { success: false, error: msg };
+  }
+}
+
+// ─── Admin notification email ────────────────────────────────────────────────
+
+export async function sendAdminNotificationEmail(params: {
+  to: string[];
+  title: string;
+  content: string;
+}): Promise<SendEmailResult> {
+  const from = process.env.SMTP_FROM ?? "Oman Events <tickets@omanevents.live>";
+  const transport = makeTransport();
+  if (!transport) {
+    console.log(`[EmailService] SIMULATED admin notification: ${params.title}`);
+    return { success: true, messageId: `sim-${Date.now()}`, simulated: true };
+  }
+  try {
+    const info = await transport.sendMail({
+      from,
+      to: params.to.join(", "),
+      subject: `[Oman Events] ${params.title}`,
+      text: params.content,
+    });
+    return { success: true, messageId: info.messageId };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error(`[EmailService] Admin notification failed: ${msg}`);
+    return { success: false, error: msg };
+  }
 }

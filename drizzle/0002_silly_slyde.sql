@@ -1,1 +1,0 @@
-ALTER TABLE `orders` ADD `email_sent_at` timestamp;

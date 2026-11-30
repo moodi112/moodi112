@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { sdk } from "./_core/sdk";
+import { authenticateRequest } from "./_core/session";
 import { salesEmitter, type RealtimeEvent } from "./salesEmitter";
 
 /**
@@ -11,7 +11,7 @@ export async function salesStreamHandler(req: Request, res: Response) {
   // Authenticate the request
   let user: { role: string } | null = null;
   try {
-    user = await sdk.authenticateRequest(req);
+    user = await authenticateRequest(req);
   } catch {
     user = null;
   }

@@ -1,11 +1,11 @@
 import { TRPCError } from "@trpc/server";
-import { parse as parseCookieHeader } from "cookie";
-import { createHeartbeatJob, deleteHeartbeatJob } from "./_core/heartbeat";
 import { COOKIE_NAME } from "@shared/const";
 import { parseLineup } from "@shared/schemas/event";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { getSessionCookieOptions } from "./_core/cookies";
+import { createSessionToken, SESSION_TTL_MS } from "./_core/session";
+import { LoginError, requestLoginCode, verifyLoginCode } from "./emailAuth";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import * as db from "./db";
@@ -1596,7 +1596,6 @@ const ordersRouter = router({
           status: ordersTable.status,
           eventDate: (await import("../drizzle/schema")).events.date,
           eventTitle: (await import("../drizzle/schema")).events.title,
-          scheduleCronTaskUid: ordersTable.scheduleCronTaskUid,
         })
         .from(ordersTable)
         .innerJoin((await import("../drizzle/schema")).events, eq(ordersTable.eventId, (await import("../drizzle/schema")).events.id))
@@ -1607,51 +1606,13 @@ const ordersRouter = router({
       if (!order) throw new TRPCError({ code: "NOT_FOUND", message: "Order not found" });
       if (order.status !== "paid") throw new TRPCError({ code: "BAD_REQUEST", message: "Only paid orders can have reminders" });
 
-      // Extract session cookie for Heartbeat
-      const cookieHeader = ctx.req.headers.cookie ?? "";
-      const cookies = new Map(Object.entries(parseCookieHeader(cookieHeader)));
-      const userSession = cookies.get(COOKIE_NAME) ?? "";
+      // The scheduler (server/jobs/reminders.ts) sends reminders for enabled,
+      // paid orders ~24 h before the event; reminderSentAt prevents repeats.
+      await dbConn.update(ordersTable)
+        .set({ reminderEnabled: input.enable, reminderSentAt: null })
+        .where(eq(ordersTable.id, order.id));
 
-      if (input.enable) {
-        // Calculate cron: 24 hours before event start
-        const eventDate = new Date(order.eventDate);
-        const reminderDate = new Date(eventDate.getTime() - 24 * 60 * 60 * 1000);
-        const sec = 0;
-        const min = reminderDate.getUTCMinutes();
-        const hour = reminderDate.getUTCHours();
-        const dom = reminderDate.getUTCDate();
-        const mon = reminderDate.getUTCMonth() + 1;
-        const cronExpr = `${sec} ${min} ${hour} ${dom} ${mon} *`;
-
-        // Delete old cron if exists
-        if (order.scheduleCronTaskUid) {
-          try { await deleteHeartbeatJob(order.scheduleCronTaskUid, userSession); } catch { /* ignore */ }
-        }
-
-        const { taskUid } = await createHeartbeatJob({
-          name: `event-reminder-order-${order.id}`,
-          cron: cronExpr,
-          path: "/api/scheduled/event-reminder",
-          method: "POST",
-          description: `24h reminder for order ${order.reference} — ${order.eventTitle}`,
-        }, userSession);
-
-        await dbConn.update(ordersTable)
-          .set({ reminderEnabled: true, scheduleCronTaskUid: taskUid })
-          .where(eq(ordersTable.id, order.id));
-
-        return { enabled: true, taskUid };
-      } else {
-        // Disable: delete the cron and clear the DB fields
-        if (order.scheduleCronTaskUid) {
-          try { await deleteHeartbeatJob(order.scheduleCronTaskUid, userSession); } catch { /* ignore */ }
-        }
-        await dbConn.update(ordersTable)
-          .set({ reminderEnabled: false, scheduleCronTaskUid: null })
-          .where(eq(ordersTable.id, order.id));
-
-        return { enabled: false };
-      }
+      return { enabled: input.enable };
     }),
 });
 
@@ -1905,6 +1866,47 @@ export const appRouter = router({
   system: systemRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
+    requestCode: publicProcedure
+      .input(z.object({
+        email: z.string().trim().email().max(320),
+        lang: z.enum(["en", "ar"]).default("en"),
+      }))
+      .mutation(async ({ input }) => {
+        try {
+          await requestLoginCode(input.email, input.lang);
+        } catch (err) {
+          if (err instanceof LoginError) {
+            throw new TRPCError({
+              code: err.reason === "rate_limited" ? "TOO_MANY_REQUESTS" : "INTERNAL_SERVER_ERROR",
+              message: err.message,
+            });
+          }
+          throw err;
+        }
+        return { success: true } as const;
+      }),
+    verifyCode: publicProcedure
+      .input(z.object({
+        email: z.string().trim().email().max(320),
+        code: z.string().trim().min(6).max(12),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        let user;
+        try {
+          user = await verifyLoginCode(input.email, input.code);
+        } catch (err) {
+          if (err instanceof LoginError) {
+            throw new TRPCError({
+              code: err.reason === "invalid_code" ? "BAD_REQUEST" : "INTERNAL_SERVER_ERROR",
+              message: err.message,
+            });
+          }
+          throw err;
+        }
+        const token = await createSessionToken(user.openId);
+        ctx.res.cookie(COOKIE_NAME, token, { ...getSessionCookieOptions(ctx.req), maxAge: SESSION_TTL_MS });
+        return user;
+      }),
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });

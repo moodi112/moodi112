@@ -46,6 +46,7 @@ const Policies = lazy(() => import("./pages/Policies"));
 const Calendar = lazy(() => import("./pages/Calendar"));
 const VipAccess = lazy(() => import("./pages/VipAccess"));
 const MyTickets = lazy(() => import("./pages/MyTickets"));
+const Login = lazy(() => import("./pages/Login"));
 const Investors = lazy(() => import("./pages/Investors"));
 const Organizers = lazy(() => import("./pages/Organizers"));
 const PaymentSuccess = lazy(() => import("./pages/PaymentSuccess"));
@@ -105,6 +106,7 @@ function Router() {
         <Route path="/calendar" component={Calendar} />
         <Route path="/vip" component={VipAccess} />
         <Route path="/my-tickets" component={MyTickets} />
+        <Route path="/login" component={Login} />
         <Route path="/contact" component={Contact} />
         {/* Ecosystem pillar routes */}
         <Route path="/media" component={Media} />
@@ -147,12 +149,12 @@ function App() {
               <meta name="description" content="Discover and book tickets for the best concerts, festivals, and experiences in Oman. Instant booking, zero hassle." />
               <meta property="og:site_name" content="Oman Events" />
               <meta property="og:type" content="website" />
-              <meta property="og:image" content="https://omanevents.live/manus-storage/og-default-v2_8215a830.png" />
+              <meta property="og:image" content="https://omanevents.live/og-default.png" />
               <meta property="og:image:width" content="1456" />
               <meta property="og:image:height" content="816" />
               <meta property="og:image:alt" content="Oman Events — Discover &amp; Book the Best Events in Oman" />
               <meta name="twitter:card" content="summary_large_image" />
-              <meta name="twitter:image" content="https://omanevents.live/manus-storage/og-default-v2_8215a830.png" />
+              <meta name="twitter:image" content="https://omanevents.live/og-default.png" />
               <script type="application/ld+json">{JSON.stringify(websiteJsonLd)}</script>
             </Helmet>
             <SyncStatusBanner />

@@ -3,15 +3,12 @@ import express from "express";
 import { createServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { registerOAuthRoutes } from "./oauth";
-import { registerStorageProxy } from "./storageProxy";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { salesStreamHandler } from "../salesStream";
 import { appleWalletPassHandler } from "../walletPassRoute";
-import { eventReminderHandler } from "../reminderRoute";
-import { eventStatusHandler } from "../eventStatusRoute";
+import { registerJobRoutes, startScheduler } from "../jobs/scheduler";
 import { registerSitemapRoute } from "../sitemapRoute";
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -36,23 +33,20 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
-  // Configure body parser with larger size limit for file uploads
-  app.use(express.json({ limit: "50mb" }));
-  app.use(express.urlencoded({ limit: "50mb", extended: true }));
-  // Storage proxy for /manus-storage/* paths
-  registerStorageProxy(app);
+  // Behind Railway's proxy: trust X-Forwarded-* so req.protocol/req.ip are right.
+  app.set("trust proxy", 1);
+  app.disable("x-powered-by");
+  app.use(express.json({ limit: "1mb" }));
+  app.use(express.urlencoded({ limit: "1mb", extended: true }));
+  app.get("/healthz", (_req, res) => res.json({ ok: true }));
   // Dynamic sitemap.xml for SEO
   registerSitemapRoute(app);
-  // OAuth callback under /api/oauth/callback
-  registerOAuthRoutes(app);
   // Real-time SSE sales stream (admin only)
   app.get("/api/sales-stream", salesStreamHandler);
   // Apple Wallet .pkpass binary download
   app.get("/api/wallet/apple/:orderReference", appleWalletPassHandler);
-  // Heartbeat cron: 24-hour event reminder
-  app.post("/api/scheduled/event-reminder", eventReminderHandler);
-  // Heartbeat cron: daily event status + weekend-pick refresh
-  app.post("/api/scheduled/event-status", eventStatusHandler);
+  // Scheduled jobs can also be triggered with the CRON_SECRET
+  registerJobRoutes(app);
   // tRPC API
   app.use(
     "/api/trpc",
@@ -69,7 +63,9 @@ async function startServer() {
   }
 
   const preferredPort = parseInt(process.env.PORT || "3000");
-  const port = await findAvailablePort(preferredPort);
+  // In production the platform assigns PORT and expects exactly that port.
+  const port =
+    process.env.NODE_ENV === "development" ? await findAvailablePort(preferredPort) : preferredPort;
 
   if (port !== preferredPort) {
     console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
@@ -77,7 +73,11 @@ async function startServer() {
 
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
+    startScheduler();
   });
 }
 
-startServer().catch(console.error);
+startServer().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
