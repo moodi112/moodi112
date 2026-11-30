@@ -1,0 +1,1 @@
+ALTER TABLE `events` ADD `is_sustainable` boolean DEFAULT false;

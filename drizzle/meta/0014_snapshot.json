@@ -1,0 +1,21 @@
+{
+  "version": "5",
+  "dialect": "mysql",
+  "tables": {
+    "contact_submissions": {
+      "name": "contact_submissions",
+      "columns": {
+        "id": { "name": "id", "type": "int", "primaryKey": true, "autoincrement": true, "notNull": true },
+        "name": { "name": "name", "type": "varchar(255)", "primaryKey": false, "autoincrement": false, "notNull": true },
+        "email": { "name": "email", "type": "varchar(255)", "primaryKey": false, "autoincrement": false, "notNull": true },
+        "message": { "name": "message", "type": "text", "primaryKey": false, "autoincrement": false, "notNull": true },
+        "status": { "name": "status", "type": "enum('new','reviewed','replied')", "primaryKey": false, "autoincrement": false, "notNull": true, "default": "'new'" },
+        "created_at": { "name": "created_at", "type": "timestamp", "primaryKey": false, "autoincrement": false, "notNull": true, "default": "(now())" }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {}
+    }
+  }
+}
