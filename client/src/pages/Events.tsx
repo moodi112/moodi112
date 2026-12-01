@@ -21,6 +21,7 @@ const COPY = {
     sort: "Sort by",
     sorts: { soonest: "Soonest", popular: "Most popular", price_asc: "Price: low to high", price_desc: "Price: high to low" },
     none: "No events match these filters.",
+    empty: "No upcoming events yet. Check back soon.",
     clear: "Clear filters",
   },
   ar: {
@@ -33,6 +34,7 @@ const COPY = {
     sort: "الترتيب",
     sorts: { soonest: "الأقرب موعدًا", popular: "الأكثر رواجًا", price_asc: "السعر: من الأقل", price_desc: "السعر: من الأعلى" },
     none: "لا توجد فعاليات تطابق هذه الخيارات.",
+    empty: "لا توجد فعاليات قادمة حاليًا. عُد قريبًا.",
     clear: "مسح الخيارات",
   },
 };
@@ -157,7 +159,7 @@ export default function Events() {
             </div>
           ) : (
             <div className="py-20 flex flex-col items-start gap-4">
-              <p className="text-lg text-muted-foreground">{c.none}</p>
+              <p className="text-lg text-muted-foreground">{filtered ? c.none : c.empty}</p>
               {filtered && (
                 <button type="button" onClick={() => navigate("/events")} className="h-11 px-5 rounded-full border border-border hover:border-primary/60">
                   {c.clear}
