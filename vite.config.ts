@@ -20,40 +20,12 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          // Vendor: React core — always needed, cache-stable
-          if (id.includes("node_modules/react/") || id.includes("node_modules/react-dom/")) {
-            return "vendor-react";
-          }
-          // Vendor: Radix UI primitives — shared across many components
-          if (id.includes("node_modules/@radix-ui/")) {
-            return "vendor-radix";
-          }
-          // Vendor: framer-motion — used only on Calendar and About pages (lazy)
-          if (id.includes("node_modules/framer-motion/")) {
-            return "vendor-motion";
-          }
-          // Vendor: recharts — used only in AdminAnalytics (lazy)
-          if (id.includes("node_modules/recharts/") || id.includes("node_modules/d3-")) {
-            return "vendor-charts";
-          }
-          // Vendor: @zxing — used only in AdminQRScanner (lazy)
-          if (id.includes("node_modules/@zxing/")) {
-            return "vendor-zxing";
-          }
-          // Vendor: date-fns — used by Calendar (lazy)
-          if (id.includes("node_modules/date-fns/")) {
-            return "vendor-dates";
-          }
-          // Vendor: remaining node_modules
-          if (id.includes("node_modules/")) {
-            return "vendor";
-          }
-        },
-      },
-    },
+    // No manualChunks: hand-assigned vendor chunks created a circular import
+    // between "vendor" and "vendor-charts" that crashed the production site
+    // ("Cannot access 'S' before initialization"). Pages are lazy-loaded, so
+    // Rollup's automatic splitting already keeps heavy libraries off the
+    // pages that don't use them.
+    chunkSizeWarningLimit: 900,
   },
   server: {
     host: true,
