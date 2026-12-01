@@ -169,7 +169,7 @@ function InAppBroadcastCard() {
 
           {/* Preview */}
           {(title || body) && (
-            <div className="rounded-xl border border-white/10 bg-[#111827] p-3 space-y-1">
+            <div className="rounded-xl border border-white/10 bg-popover p-3 space-y-1">
               <p className="text-[10px] text-white/30 uppercase tracking-wide mb-2">Preview</p>
               <div className="flex gap-2.5">
                 <div className={`w-7 h-7 rounded-full ${

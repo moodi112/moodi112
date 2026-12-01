@@ -31,7 +31,6 @@ import Home from "./pages/Home";
 import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
 import Contact from "./pages/Contact";
-import AdminPlaceholder from "./pages/AdminPlaceholder";
 import NotFound from "@/pages/NotFound";
 
 
@@ -79,7 +78,7 @@ const GCCNetwork = lazy(() => import("./pages/GCCNetwork"));
 // ─── Page-level loading fallback ─────────────────────────────────────────────
 function PageLoader() {
   return (
-    <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+    <div className="min-h-screen bg-background flex items-center justify-center">
       <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
     </div>
   );
@@ -113,7 +112,7 @@ function Router() {
         <Route path="/sponsors" component={Sponsors} />
         <Route path="/gcc-network" component={GCCNetwork} />
         {/* Admin routes */}
-        <Route path="/admin" component={AdminPlaceholder} />
+        <Route path="/admin" component={AdminDashboard} />
         <Route path="/admin/events" component={AdminEvents} />
         <Route path="/admin/events/new" component={AdminEventForm} />
         <Route path="/admin/events/:id/edit" component={AdminEventForm} />

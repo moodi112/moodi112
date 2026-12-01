@@ -160,7 +160,7 @@ export default function Policies() {
   const policy = POLICIES[type || "terms"] || POLICIES.terms;
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Helmet>
         <title>{policy.title} — Oman Events</title>
         <meta name="description" content={`Read the ${policy.title} for Oman Events — Oman's premier event ticketing platform.`} />

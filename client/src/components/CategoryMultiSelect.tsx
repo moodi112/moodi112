@@ -149,7 +149,7 @@ export function CategoryMultiSelect({
           aria-label={language === "ar" ? "اختر الفئات" : "Select categories"}
           className={[
             "absolute z-[300] top-full mt-1.5 w-full",
-            "bg-[#14141C] border border-white/10 rounded-xl shadow-2xl",
+            "bg-card border border-white/10 rounded-xl shadow-2xl",
             "overflow-hidden",
           ].join(" ")}
         >

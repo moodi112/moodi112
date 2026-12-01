@@ -45,7 +45,7 @@ function AdminSidebar() {
 
   return (
     <div className="w-56 shrink-0 hidden lg:block">
-      <div className="sticky top-24 bg-[#14141C] rounded-2xl border border-white/5 p-3">
+      <div className="sticky top-24 bg-card rounded-2xl border border-white/5 p-3">
         {navItems.map(({ href, icon: Icon, label }) => (
           <Link
             key={href}
@@ -73,7 +73,7 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
       </div>
     );
@@ -81,7 +81,7 @@ export default function AdminDashboard() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <p className="text-white/50 mb-4">Please sign in to access the admin area</p>
           <a href={getLoginUrl()} className="text-primary hover:underline">{t.nav_sign_in}</a>
@@ -92,7 +92,7 @@ export default function AdminDashboard() {
 
   if (user?.role !== "admin") {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <p className="text-white/50 mb-4">Access denied. Admin privileges required.</p>
           <Link href="/" className="text-primary hover:underline">{t.common_back}</Link>
@@ -102,7 +102,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-20 pb-16">
         <div className="flex gap-6 mt-6">
@@ -131,7 +131,7 @@ export default function AdminDashboard() {
                 { icon: Calendar, label: "Active Events", value: stats?.activeEvents?.toString() ?? "—", color: "text-accent", bg: "bg-accent/10" },
                 { icon: Users, label: "Total Orders", value: stats?.totalOrders?.toString() ?? "—", color: "text-purple-400", bg: "bg-purple-400/10" },
               ].map(({ icon: Icon, label, value, color, bg }) => (
-                <div key={label} className="bg-[#14141C] rounded-2xl p-5 border border-white/5">
+                <div key={label} className="bg-card rounded-2xl p-5 border border-white/5">
                   <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center mb-3`}>
                     <Icon className={`w-5 h-5 ${color}`} />
                   </div>
@@ -142,7 +142,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Recent Orders */}
-            <div className="bg-[#14141C] rounded-2xl border border-white/5 overflow-hidden mb-6">
+            <div className="bg-card rounded-2xl border border-white/5 overflow-hidden mb-6">
               <div className="flex items-center justify-between p-5 border-b border-white/5">
                 <h2 className="font-bold text-white flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-primary" />
@@ -196,7 +196,7 @@ export default function AdminDashboard() {
                 { href: "/admin/events/new", icon: Plus, label: "Create New Event", desc: "Add a new event with tickets and tiers", color: "text-primary" },
                 { href: "/admin/analytics", icon: BarChart3, label: "Live Sales Dashboard", desc: "Real-time revenue, tickets sold, and activity feed", color: "text-emerald-400" },
                 { href: "/admin/cms", icon: Settings, label: "Edit Homepage", desc: "Update featured event and homepage content", color: "text-accent" },
-                { href: "/admin/checkin", icon: QrCode, label: "QR Check-In Scanner", desc: "Scan attendee tickets at the door with your camera", color: "text-[#F5C542]" },
+                { href: "/admin/checkin", icon: QrCode, label: "QR Check-In Scanner", desc: "Scan attendee tickets at the door with your camera", color: "text-primary" },
                 { href: "/admin/push", icon: Bell, label: "Push Broadcast", desc: "Send push notifications to all subscribers or event buyers", color: "text-primary" },
                 { href: "/admin/broadcast", icon: Megaphone, label: "Broadcast Notifications", desc: "Send in-app and push notifications to all users", color: "text-amber-400" },
                 { href: "/admin/enquiries", icon: Tag, label: "Investor Enquiries", desc: "View and manage investor enquiry submissions", color: "text-green-400" },
@@ -204,7 +204,7 @@ export default function AdminDashboard() {
                 { href: "/admin/paypal-orders", icon: DollarSign, label: "PayPal Orders", desc: "View all PayPal transactions, capture status, and USD amounts", color: "text-[#009cde]" },
               ].map(({ href, icon: Icon, label, desc, color }) => (
                 <Link key={href} href={href} className="block">
-                  <div className="bg-[#14141C] rounded-2xl p-5 border border-white/5 hover:border-white/15 transition-all group">
+                  <div className="bg-card rounded-2xl p-5 border border-white/5 hover:border-white/15 transition-all group">
                     <Icon className={`w-6 h-6 ${color} mb-3`} />
                     <div className="font-semibold text-white text-sm group-hover:text-primary transition-colors">{label}</div>
                     <div className="text-white/40 text-xs mt-1">{desc}</div>

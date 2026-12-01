@@ -32,7 +32,7 @@ type AttendeeRow = {
 function DeliveryBadge({ row }: { row: AttendeeRow }) {
   if (row.emailSent) {
     return (
-      <span className="inline-flex items-center gap-1 text-[#00E5FF] text-xs font-semibold">
+      <span className="inline-flex items-center gap-1 text-primary text-xs font-semibold">
         <MailCheck className="w-3 h-3" /> Email
       </span>
     );
@@ -107,7 +107,7 @@ export default function AdminAttendees() {
 
   if (user?.role !== "admin") {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Navigation />
         <p className="text-white/50">Access denied</p>
       </div>
@@ -149,7 +149,7 @@ export default function AdminAttendees() {
   };
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-24 pb-16">
         {/* Header */}
@@ -160,7 +160,7 @@ export default function AdminAttendees() {
           </h1>
           <div className="flex gap-2">
             <Link href="/admin/checkin">
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5C542]/10 border border-[#F5C542]/30 text-[#F5C542] hover:bg-[#F5C542]/20 text-sm transition-all font-semibold">
+              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 text-sm transition-all font-semibold">
                 <ScanLine className="w-4 h-4" />
                 QR Scanner
               </button>
@@ -177,26 +177,26 @@ export default function AdminAttendees() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-          <div className="bg-[#14141C] rounded-2xl p-4 border border-white/5">
+          <div className="bg-card rounded-2xl p-4 border border-white/5">
             <div className="text-2xl font-black text-white">{rows.length}</div>
             <div className="text-white/40 text-xs mt-1">Total Attendees</div>
           </div>
-          <div className="bg-[#14141C] rounded-2xl p-4 border border-white/5">
+          <div className="bg-card rounded-2xl p-4 border border-white/5">
             <div className="text-2xl font-black text-green-400">{checkedInCount}</div>
             <div className="text-white/40 text-xs mt-1">Checked In</div>
           </div>
-          <div className="bg-[#14141C] rounded-2xl p-4 border border-white/5">
-            <div className="text-2xl font-black text-[#00E5FF]">{emailSentCount}</div>
+          <div className="bg-card rounded-2xl p-4 border border-white/5">
+            <div className="text-2xl font-black text-primary">{emailSentCount}</div>
             <div className="text-white/40 text-xs mt-1">Emails Sent</div>
           </div>
-          <div className="bg-[#14141C] rounded-2xl p-4 border border-white/5">
+          <div className="bg-card rounded-2xl p-4 border border-white/5">
             <div className="text-2xl font-black text-green-400">{smsSentCount}</div>
             <div className="text-white/40 text-xs mt-1">WhatsApp / SMS</div>
           </div>
         </div>
 
         {/* QR Check-in */}
-        <div className="bg-[#14141C] rounded-2xl p-5 border border-white/5 mb-6">
+        <div className="bg-card rounded-2xl p-5 border border-white/5 mb-6">
           <h2 className="font-bold text-white mb-3 flex items-center gap-2">
             <QrCode className="w-4 h-4 text-primary" />
             {t.admin_check_in}
@@ -228,12 +228,12 @@ export default function AdminAttendees() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, email, or QR code..."
-            className="w-full bg-[#14141C] border border-white/10 rounded-xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-white/20 outline-none focus:border-primary/50"
+            className="w-full bg-card border border-white/10 rounded-xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-white/20 outline-none focus:border-primary/50"
           />
         </div>
 
         {/* Table */}
-        <div className="bg-[#14141C] rounded-2xl border border-white/5 overflow-hidden">
+        <div className="bg-card rounded-2xl border border-white/5 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -287,7 +287,7 @@ export default function AdminAttendees() {
                               onClick={() => { setResendingEmailId(orderId); resendEmail.mutate({ orderId }); }}
                               disabled={isResendingEmail}
                               title={a.emailSent ? "Resend ticket email" : "Send ticket email"}
-                              className="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-white/10 text-white/50 hover:text-[#00E5FF] hover:border-[#00E5FF]/40 text-xs transition-all disabled:opacity-40"
+                              className="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-white/10 text-white/50 hover:text-primary hover:border-primary/40 text-xs transition-all disabled:opacity-40"
                             >
                               {isResendingEmail ? <RotateCcw className="w-3 h-3 animate-spin" /> : <Mail className="w-3 h-3" />}
                               <span className="hidden sm:inline">{a.emailSent ? "Re-email" : "Email"}</span>
@@ -325,7 +325,7 @@ export default function AdminAttendees() {
         </div>
 
         {/* Info box */}
-        <div className="mt-6 bg-[#14141C] rounded-2xl p-5 border border-white/5">
+        <div className="mt-6 bg-card rounded-2xl p-5 border border-white/5">
           <h3 className="text-white font-bold mb-2 flex items-center gap-2">
             <MessageCircle className="w-4 h-4 text-green-400" />
             Ticket Delivery Channels

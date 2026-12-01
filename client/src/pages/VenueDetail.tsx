@@ -15,7 +15,7 @@ export default function VenueDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F]">
+      <div className="min-h-screen bg-background">
         <Navigation />
         <div className="container pt-24 pb-16">
           <div className="skeleton h-72 rounded-2xl mb-8" />
@@ -27,7 +27,7 @@ export default function VenueDetail() {
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Navigation />
         <div className="text-center">
           <p className="text-white/50 mb-4">{t.common_error}</p>
@@ -42,7 +42,7 @@ export default function VenueDetail() {
   const description = language === "ar" && venue.descriptionAr ? venue.descriptionAr : venue.description;
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Helmet>
         <title>{name} — Venue in {venue.city ?? "Oman"}</title>
         {description && <meta name="description" content={description.slice(0, 160)} />}
@@ -57,7 +57,7 @@ export default function VenueDetail() {
           alt={name}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0F] via-[#0B0B0F]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute top-20 left-4 sm:left-8">
           <Link href="/venues" className="flex items-center gap-2 glass px-3 py-2 rounded-xl text-sm text-white/80 hover:text-white">
             <ArrowLeft className="w-4 h-4" />
@@ -68,7 +68,7 @@ export default function VenueDetail() {
 
       <div className="container pb-16 -mt-8 relative z-10">
         {/* Venue header card with Omani flag stripe */}
-        <div className="bg-[#14141C]/80 rounded-2xl p-6 mb-6 border border-white/5 flag-stripe">
+        <div className="bg-card/80 rounded-2xl p-6 mb-6 border border-white/5 flag-stripe">
           <h1 className="text-3xl font-black text-white mb-3">{name}</h1>
           <div className="flex flex-wrap gap-4 text-sm text-white/50">
             <span className="flex items-center gap-1.5">

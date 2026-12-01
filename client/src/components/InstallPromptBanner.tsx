@@ -13,7 +13,7 @@ import { Smartphone, X, Download } from "lucide-react";
 import { useInstallPrompt } from "@/hooks/useInstallPrompt";
 
 export default function InstallPromptBanner() {
-  const { showPrompt, triggerInstall, snooze, dismiss, isInstalled } = useInstallPrompt();
+  const { showPrompt, eligible, triggerInstall, snooze, dismiss, isInstalled } = useInstallPrompt();
 
   // Detect iOS (no beforeinstallprompt, but can still be installed via Safari)
   const isIOS =
@@ -27,7 +27,7 @@ export default function InstallPromptBanner() {
       (window.navigator as any).standalone === true);
 
   // Show iOS hint only if on iOS Safari and not yet installed
-  const showIOSHint = isIOS && !isInStandaloneMode && !isInstalled;
+  const showIOSHint = eligible && isIOS && !isInStandaloneMode && !isInstalled;
 
   if (!showPrompt && !showIOSHint) return null;
 
@@ -37,7 +37,7 @@ export default function InstallPromptBanner() {
       aria-live="polite"
     >
       <div
-        className="max-w-lg mx-auto bg-[#1A1A26] border border-white/10 rounded-2xl shadow-2xl p-4 pointer-events-auto
+        className="max-w-lg mx-auto bg-secondary border border-white/10 rounded-2xl shadow-2xl p-4 pointer-events-auto
                    animate-in slide-in-from-bottom-4 duration-300"
       >
         <div className="flex items-start gap-4">

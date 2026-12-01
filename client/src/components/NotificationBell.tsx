@@ -113,7 +113,7 @@ export default function NotificationBell() {
       <PopoverContent
         align={isRTL ? "start" : "end"}
         sideOffset={8}
-        className="w-80 p-0 bg-[#111827] border border-white/10 shadow-2xl rounded-2xl overflow-hidden"
+        className="w-80 p-0 bg-popover border border-white/10 shadow-2xl rounded-2xl overflow-hidden"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">

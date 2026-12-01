@@ -64,9 +64,9 @@ const MEMBERSHIP_TIERS = [
     price: "75.000",
     period: "/ month",
     periodAr: "/ شهر",
-    color: "from-cyan-400/20 to-cyan-500/10",
-    border: "border-cyan-400/30",
-    badge: "bg-cyan-400/20 text-cyan-300",
+    color: "from-teal-400/20 to-teal-500/10",
+    border: "border-teal-400/30",
+    badge: "bg-teal-400/20 text-teal-300",
     perks: ["All Gold perks", "Backstage access", "Artist meet & greets", "Complimentary F&B", "Personal concierge"],
     perksAr: ["جميع مزايا الذهبي", "وصول للكواليس", "لقاءات الفنانين", "مأكولات ومشروبات مجانية", "كونسيرج شخصي"],
   },
@@ -81,7 +81,7 @@ export default function VipAccess() {
   const { data: festivals = [], isLoading: festivalsLoading } = trpc.recommendations.festivals.useQuery({ limit: 4 });
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Helmet>
         <title>VIP Access — Exclusive Event Experiences in Oman</title>
         <meta name="description" content="Unlock VIP access to Oman's best events. Priority entry, premium seating, backstage passes, and dedicated concierge support on omanevents.live." />
@@ -93,7 +93,7 @@ export default function VipAccess() {
       {/* ─── Hero ────────────────────────────────────────────────────────────── */}
       <div className="relative pt-20 overflow-hidden">
         {/* Gold gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1a1200] via-[#0B0B0F] to-[#0B0B0F]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1a1200] via-background to-background" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-amber-500/8 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative container py-16 text-center">
@@ -139,7 +139,7 @@ export default function VipAccess() {
           {perks.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
-              className="bg-[#14141C]/60 border border-white/8 rounded-2xl p-6 hover:border-amber-500/30 hover:bg-amber-500/5 transition-all group"
+              className="bg-card/60 border border-white/8 rounded-2xl p-6 hover:border-amber-500/30 hover:bg-amber-500/5 transition-all group"
             >
               <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center mb-4 group-hover:bg-amber-500/25 transition-colors">
                 <Icon className="w-5 h-5 text-amber-400" />
@@ -244,7 +244,7 @@ export default function VipAccess() {
       />
 
       {/* ─── Don't Miss These Festivals ──────────────────────────────────────── */}
-      <div className="bg-[#14141C]/30">
+      <div className="bg-card/30">
         <RecommendationRow
           title={t.home_festivals}
           subtitle={t.home_festivals_subtitle}

@@ -212,7 +212,7 @@ export default function SearchAutocomplete({
           id="search-suggestions"
           role="listbox"
           aria-label="Search suggestions"
-          className="absolute z-[200] top-full mt-2 w-full bg-[#14141C]/98 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+          className="absolute z-[200] top-full mt-2 w-full bg-card/98 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
           style={{ minWidth: "320px" }}
         >
           {/* Group by type */}
@@ -313,7 +313,7 @@ export default function SearchAutocomplete({
 
       {/* Empty state when query has no results */}
       {open && debouncedQuery.length >= 1 && suggestions.length === 0 && !isFetching && (
-        <div className="absolute z-[200] top-full mt-2 w-full bg-[#14141C]/98 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl px-4 py-5 text-center">
+        <div className="absolute z-[200] top-full mt-2 w-full bg-card/98 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl px-4 py-5 text-center">
           <Search className="w-8 h-8 text-white/20 mx-auto mb-2" />
           <p className="text-sm text-white/50">
             {language === "ar"

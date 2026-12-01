@@ -17,6 +17,7 @@ import { useEffect, useState } from "react";
 const VISIT_KEY   = "oman-events-visit-count";
 const SNOOZED_KEY = "oman-events-install-snoozed-until";
 const DISMISSED_KEY = "oman-events-install-dismissed";
+const COOKIE_CONSENT_KEY = "oman_events_cookie_consent"; // see components/CookieConsent.tsx
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
@@ -24,8 +25,14 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export interface UseInstallPromptReturn {
-  /** Whether the install banner should be shown */
+  /** Whether the install banner should be shown (Android: native prompt available) */
   showPrompt: boolean;
+  /**
+   * Whether an install hint may be shown at all: 2nd+ visit, not dismissed or
+   * snoozed, not installed, and the cookie question already answered (so the
+   * two bottom banners never stack). iOS uses this for its manual hint.
+   */
+  eligible: boolean;
   /** Call this to trigger the native install dialog */
   triggerInstall: () => Promise<void>;
   /** Snooze for 7 days */
@@ -39,6 +46,7 @@ export interface UseInstallPromptReturn {
 export function useInstallPrompt(): UseInstallPromptReturn {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showPrompt, setShowPrompt] = useState(false);
+  const [eligible, setEligible] = useState(false);
 
   const isInstalled =
     typeof window !== "undefined" &&
@@ -47,26 +55,28 @@ export function useInstallPrompt(): UseInstallPromptReturn {
 
   useEffect(() => {
     if (isInstalled) return;
-
-    // Increment visit count
-    const visits = Number(localStorage.getItem(VISIT_KEY) ?? "0") + 1;
-    localStorage.setItem(VISIT_KEY, String(visits));
-
-    // Check if permanently dismissed
-    if (localStorage.getItem(DISMISSED_KEY) === "true") return;
-
-    // Check snooze
-    const snoozedUntil = Number(localStorage.getItem(SNOOZED_KEY) ?? "0");
-    if (Date.now() < snoozedUntil) return;
+    let visits = 0;
+    try {
+      // Count a visit once per browser session, not once per page view.
+      visits = Number(localStorage.getItem(VISIT_KEY) ?? "0");
+      if (!sessionStorage.getItem(VISIT_KEY)) {
+        visits += 1;
+        localStorage.setItem(VISIT_KEY, String(visits));
+        sessionStorage.setItem(VISIT_KEY, "1");
+      }
+      if (localStorage.getItem(DISMISSED_KEY) === "true") return;
+      if (Date.now() < Number(localStorage.getItem(SNOOZED_KEY) ?? "0")) return;
+      if (!localStorage.getItem(COOKIE_CONSENT_KEY)) return;
+    } catch {
+      return; // storage blocked: never nag
+    }
+    if (visits < 2) return;
+    setEligible(true);
 
     const handler = (e: Event) => {
       e.preventDefault();
-      const promptEvent = e as BeforeInstallPromptEvent;
-      setDeferredPrompt(promptEvent);
-      // Show banner only on 2nd visit or later
-      if (visits >= 2) {
-        setShowPrompt(true);
-      }
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+      setShowPrompt(true);
     };
 
     window.addEventListener("beforeinstallprompt", handler);
@@ -95,14 +105,16 @@ export function useInstallPrompt(): UseInstallPromptReturn {
   };
 
   const snooze = () => {
-    localStorage.setItem(SNOOZED_KEY, String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+    try { localStorage.setItem(SNOOZED_KEY, String(Date.now() + 7 * 24 * 60 * 60 * 1000)); } catch {}
     setShowPrompt(false);
+    setEligible(false);
   };
 
   const dismiss = () => {
-    localStorage.setItem(DISMISSED_KEY, "true");
+    try { localStorage.setItem(DISMISSED_KEY, "true"); } catch {}
     setShowPrompt(false);
+    setEligible(false);
   };
 
-  return { showPrompt, triggerInstall, snooze, dismiss, isInstalled };
+  return { showPrompt, eligible, triggerInstall, snooze, dismiss, isInstalled };
 }

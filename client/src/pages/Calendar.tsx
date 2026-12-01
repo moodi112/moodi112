@@ -261,7 +261,7 @@ export default function Calendar() {
     : null;
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Helmet>
         <title>Calendar — Oman Events | Browse Events by Date</title>
         <meta name="description" content="View all upcoming events in Oman on an interactive calendar. Filter by month, click any day to see what's on, and book tickets instantly." />
@@ -276,7 +276,7 @@ export default function Calendar() {
       <Navigation />
       <div className="pt-20">
         {/* ─── Header ─────────────────────────────────────────────────────────── */}
-        <div className="bg-gradient-to-b from-[#14141C] to-[#0B0B0F] border-b border-white/5 py-10">
+        <div className="bg-gradient-to-b from-card to-background border-b border-white/5 py-10">
           <div className="container">
             <div className="flex items-center gap-3 mb-2">
               <CalendarIcon className="w-7 h-7 text-primary" />
@@ -302,7 +302,7 @@ export default function Calendar() {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="bg-[#14141C]/60 border border-white/8 rounded-2xl overflow-hidden"
+              className="bg-card/60 border border-white/8 rounded-2xl overflow-hidden"
             >
               {/* Month navigation */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/8">
@@ -439,7 +439,7 @@ export default function Calendar() {
                     <TooltipContent
                       side="bottom"
                       sideOffset={8}
-                      className="bg-[#1A1A26] border border-white/12 text-white rounded-xl px-0 py-0 shadow-2xl overflow-hidden max-w-xs"
+                      className="bg-secondary border border-white/12 text-white rounded-xl px-0 py-0 shadow-2xl overflow-hidden max-w-xs"
                     >
                       {isFiltered ? (
                         <div className="px-4 py-3 space-y-2.5">
@@ -639,7 +639,7 @@ export default function Calendar() {
                   </button>
                 </PopoverTrigger>
                 <PopoverContent
-                  className="w-auto p-0 bg-[#1A1A26] border border-white/10 shadow-2xl rounded-2xl overflow-hidden"
+                  className="w-auto p-0 bg-secondary border border-white/10 shadow-2xl rounded-2xl overflow-hidden"
                   align={isRTL ? "end" : "start"}
                   sideOffset={8}
                 >
@@ -691,7 +691,7 @@ export default function Calendar() {
                     </button>
                     <button
                       onClick={() => setDatePickerOpen(false)}
-                      className="px-4 py-1.5 rounded-lg bg-primary text-[#0B0B0F] text-xs font-semibold hover:bg-primary/90 transition-colors"
+                      className="px-4 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors"
                     >
                       {t.cal_apply_dates}
                     </button>
@@ -885,7 +885,7 @@ export default function Calendar() {
       />
 
       {/* ─── HIGHLIGHTED EVENTS THIS MONTH ───────────────────────────────────── */}
-      <div className="bg-[#14141C]/30">
+      <div className="bg-card/30">
         <RecommendationRow
           title={t.rec_highlighted_month}
           subtitle={t.rec_highlighted_month_subtitle}

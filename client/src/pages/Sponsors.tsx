@@ -427,7 +427,7 @@ export default function Sponsors() {
   ];
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Helmet>
         <title>{isRTL ? "سوق الرعاة — أحداث عُمان" : "Sponsor Marketplace — Oman Events"}</title>
         <meta
@@ -486,14 +486,14 @@ export default function Sponsors() {
       </section>
 
       {/* ── Stats ────────────────────────────────────────────────────────────── */}
-      <section className="py-16 px-4 bg-[#0E0E16]" ref={statsRef}>
+      <section className="py-16 px-4 bg-background" ref={statsRef}>
         <div className="max-w-5xl mx-auto">
           <p className="text-center text-white/40 text-sm font-semibold uppercase tracking-widest mb-8">
             {isRTL ? "الأرقام تتحدث" : "The numbers speak for themselves"}
           </p>
           <div className={`grid grid-cols-2 lg:grid-cols-4 gap-6 transition-all duration-700 ${statsInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
             {stats.map(({ value, label, icon: Icon, color }) => (
-              <div key={label} className="bg-[#14141C] rounded-2xl p-6 border border-white/5 text-center">
+              <div key={label} className="bg-card rounded-2xl p-6 border border-white/5 text-center">
                 <Icon className={`w-6 h-6 mx-auto mb-3 ${color}`} />
                 <p className={`text-3xl font-black ${color} mb-1`}>{value}</p>
                 <p className="text-sm text-white/50">{label}</p>
@@ -518,7 +518,7 @@ export default function Sponsors() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {whySponsors.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-[#14141C] rounded-2xl p-6 border border-white/5 hover:border-accent/20 transition-colors group">
+              <div key={title} className="bg-card rounded-2xl p-6 border border-white/5 hover:border-accent/20 transition-colors group">
                 <div className="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center mb-4 group-hover:bg-accent/25 transition-colors">
                   <Icon className="w-5 h-5 text-accent" />
                 </div>
@@ -531,7 +531,7 @@ export default function Sponsors() {
       </section>
 
       {/* ── Packages ─────────────────────────────────────────────────────────── */}
-      <section id="packages" className="py-20 px-4 bg-[#0E0E16]" ref={packagesRef}>
+      <section id="packages" className="py-20 px-4 bg-background" ref={packagesRef}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
@@ -552,7 +552,7 @@ export default function Sponsors() {
                 <div
                   key={pkg.id}
                   onClick={() => setSelectedPackage(pkg.id)}
-                  className={`bg-[#14141C] rounded-2xl p-6 border cursor-pointer transition-all ${
+                  className={`bg-card rounded-2xl p-6 border cursor-pointer transition-all ${
                     isSelected ? pkg.color + " scale-[1.02] shadow-xl" : "border-white/5 hover:border-white/10"
                   }`}
                 >
@@ -607,14 +607,14 @@ export default function Sponsors() {
             </p>
           </div>
 
-          <div className="bg-[#14141C] rounded-2xl p-8 border border-white/5">
+          <div className="bg-card rounded-2xl p-8 border border-white/5">
             <SponsorEnquiryForm defaultPackage={selectedPackage} />
           </div>
         </div>
       </section>
 
       {/* ── Testimonials / Past Sponsors ─────────────────────────────────────── */}
-      <section className="py-20 px-4 bg-[#0E0E16]">
+      <section className="py-20 px-4 bg-background">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-2xl font-black text-white mb-4">
@@ -635,7 +635,7 @@ export default function Sponsors() {
               { name: "Carrefour Oman", sector: isRTL ? "تجزئة" : "Retail" },
               { name: "Muscat Municipality", sector: isRTL ? "حكومي" : "Government" },
             ].map(({ name, sector }) => (
-              <div key={name} className="bg-[#14141C] rounded-2xl p-5 border border-white/5 text-center hover:border-white/10 transition-colors">
+              <div key={name} className="bg-card rounded-2xl p-5 border border-white/5 text-center hover:border-white/10 transition-colors">
                 <p className="font-semibold text-white text-sm">{name}</p>
                 <p className="text-xs text-white/40 mt-1">{sector}</p>
               </div>

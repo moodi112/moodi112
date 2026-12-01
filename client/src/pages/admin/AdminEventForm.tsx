@@ -320,7 +320,7 @@ export default function AdminEventForm() {
 
   if (user?.role !== "admin") {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Navigation />
         <p className="text-white/50">Access denied</p>
       </div>
@@ -403,14 +403,14 @@ export default function AdminEventForm() {
   // ── Loading skeleton for edit mode ─────────────────────────────────────────
   if (isEdit && isLoadingEvent) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F]">
+      <div className="min-h-screen bg-background">
         <Navigation />
         <div className="container pt-20 pb-16">
           <div className="flex gap-6 mt-6">
             <div className="w-56 shrink-0 hidden lg:block" />
             <div className="flex-1 max-w-3xl space-y-6">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="bg-[#14141C] rounded-2xl p-6 border border-white/5 animate-pulse">
+                <div key={i} className="bg-card rounded-2xl p-6 border border-white/5 animate-pulse">
                   <div className="h-5 w-40 bg-white/10 rounded mb-4" />
                   <div className="grid grid-cols-2 gap-4">
                     {[1, 2, 3, 4].map((j) => (
@@ -427,13 +427,13 @@ export default function AdminEventForm() {
   }
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-20 pb-16">
         <div className="flex gap-6 mt-6">
           {/* Sidebar */}
           <div className="w-56 shrink-0 hidden lg:block">
-            <div className="sticky top-24 bg-[#14141C] rounded-2xl border border-white/5 p-3">
+            <div className="sticky top-24 bg-card rounded-2xl border border-white/5 p-3">
               {[
                 { href: "/admin", icon: LayoutDashboard, label: t.admin_dashboard },
                 { href: "/admin/events", icon: Calendar, label: t.admin_events },
@@ -470,7 +470,7 @@ export default function AdminEventForm() {
 
             <div className="space-y-6">
               {/* ── Basic Info ──────────────────────────────────────────── */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-4">📋 Basic Information</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -609,7 +609,7 @@ export default function AdminEventForm() {
               </div>
 
               {/* ── Date & Venue ─────────────────────────────────────────── */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-4">📍 Date & Venue</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -817,7 +817,7 @@ export default function AdminEventForm() {
                           value={placeSearchQuery}
                           onChange={e => setPlaceSearchQuery(e.target.value)}
                           placeholder="Search for a venue or address…"
-                          className="w-full bg-[#0e0e1a] border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#00D4FF]/50"
+                          className="w-full bg-[#0e0e1a] border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-primary/50"
                         />
                       </div>
                     <div
@@ -831,7 +831,7 @@ export default function AdminEventForm() {
                         />
                         {isReverseGeocoding && (
                           <div className="absolute inset-0 bg-black/30 flex items-center justify-center pointer-events-none">
-                            <div className="bg-[#1a1a2e] text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-2">
+                            <div className="bg-secondary text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-2">
                               <span className="animate-spin">⏳</span> Detecting address…
                             </div>
                           </div>
@@ -843,7 +843,7 @@ export default function AdminEventForm() {
               </div>
 
               {/* ── Media ────────────────────────────────────────────────── */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-4">🖼️ Media</h2>
                 <div className="space-y-3">
                   <div>
@@ -896,7 +896,7 @@ export default function AdminEventForm() {
               </div>
 
               {/* ── Flags & Status ───────────────────────────────────────── */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-4">🏷️ Flags & Status</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {[
@@ -946,7 +946,7 @@ export default function AdminEventForm() {
               </div>
 
               {/* ── Ticket Tiers ─────────────────────────────────────────── */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="font-bold text-white flex items-center gap-2">
                     <Ticket className="w-4 h-4 text-primary" />
@@ -1078,7 +1078,7 @@ export default function AdminEventForm() {
               </div>
 
               {/* ── Artist Lineup ─────────────────────────────────────────── */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="font-bold text-white flex items-center gap-2">
                     🎵 Artist Lineup
@@ -1133,7 +1133,7 @@ export default function AdminEventForm() {
               </div>
 
               {/* ── Organizer ─────────────────────────────────────────────── */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-4">👤 Organizer</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -1158,7 +1158,7 @@ export default function AdminEventForm() {
               </div>
 
               {/* ── Policies ──────────────────────────────────────────────── */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-4">📜 Policies</h2>
                 <div className="space-y-4">
                   <div>

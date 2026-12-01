@@ -41,7 +41,7 @@ export default function AdminVenues() {
 
   if (user?.role !== "admin") {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Navigation />
         <p className="text-white/50">Access denied</p>
       </div>
@@ -60,13 +60,13 @@ export default function AdminVenues() {
   };
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-20 pb-16">
         <div className="flex gap-6 mt-6">
           {/* Sidebar */}
           <div className="w-56 shrink-0 hidden lg:block">
-            <div className="sticky top-24 bg-[#14141C] rounded-2xl border border-white/5 p-3">
+            <div className="sticky top-24 bg-card rounded-2xl border border-white/5 p-3">
               {[
                 { href: "/admin", icon: LayoutDashboard, label: t.admin_dashboard },
                 { href: "/admin/events", icon: Calendar, label: t.admin_events },
@@ -95,7 +95,7 @@ export default function AdminVenues() {
 
             {/* Create form */}
             {showForm && (
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5 mb-6">
+              <div className="bg-card rounded-2xl p-6 border border-white/5 mb-6">
                 <h2 className="font-bold text-white mb-4">New Venue</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[
@@ -143,7 +143,7 @@ export default function AdminVenues() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {isLoading && [1, 2, 3].map((i) => <div key={i} className="skeleton h-32 rounded-2xl" />)}
               {venues?.map((venue) => (
-                <div key={venue.id} className="bg-[#14141C] rounded-2xl p-4 border border-white/5 flex items-center gap-4">
+                <div key={venue.id} className="bg-card rounded-2xl p-4 border border-white/5 flex items-center gap-4">
                   <img
                     src={venue.imageUrl || "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=120&q=60"}
                     alt={venue.name}

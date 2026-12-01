@@ -77,7 +77,7 @@ export default function About() {
   const { t, isRTL, language } = useLanguage();
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Helmet>
         <title>About Oman Events — Oman's Premier Event Ticketing Platform</title>
         <meta name="description" content="Learn about Oman Events — the platform connecting event-goers with the best concerts, festivals, and experiences across Oman. Our mission, team, and values." />
@@ -107,7 +107,7 @@ export default function About() {
               { icon: Star, title: "Verified Events", desc: "Every organizer is vetted. Every event is genuine.", color: "text-accent" },
               { icon: Users, title: "Community First", desc: "Built for Oman's vibrant event community, by people who love events.", color: "text-purple-400" },
             ].map(({ icon: Icon, title, desc, color }) => (
-              <div key={title} className="bg-[#14141C] rounded-2xl p-6 border border-white/5 flag-stripe">
+              <div key={title} className="bg-card rounded-2xl p-6 border border-white/5 flag-stripe">
                 <Icon className={`w-8 h-8 mb-4 ${color}`} />
                 <h3 className="font-bold text-white mb-2">{title}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{desc}</p>
@@ -135,7 +135,7 @@ export default function About() {
         {/* ─── Vision 2040 Section ─────────────────────────────────────── */}
         <section id="vision2040" className="relative py-20 overflow-hidden">
           {/* Background gradient */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0D1F1A] via-[#0B0B0F] to-[#0B0B0F]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0D1F1A] via-background to-background" />
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green-500/30 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green-500/20 to-transparent" />
 
@@ -199,7 +199,7 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`bg-[#14141C] rounded-2xl p-6 border ${border} relative overflow-hidden`}
+                  className={`bg-card rounded-2xl p-6 border ${border} relative overflow-hidden`}
                 >
                   {/* Subtle glow */}
                   <div className={`absolute top-0 right-0 w-24 h-24 rounded-full blur-2xl opacity-10 ${bg}`} />
@@ -219,7 +219,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="bg-[#14141C] rounded-3xl border border-white/5 p-8"
+              className="bg-card rounded-3xl border border-white/5 p-8"
             >
               <h3 className="text-xl font-black text-white text-center mb-8">{t.about_vision_impact_title}</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
@@ -264,7 +264,7 @@ export default function About() {
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 p-5 bg-[#14141C] rounded-2xl border border-[#25D366]/20 hover:border-[#25D366]/40 transition-all"
+                className="flex items-center gap-4 p-5 bg-card rounded-2xl border border-[#25D366]/20 hover:border-[#25D366]/40 transition-all"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#25D366]/10 flex items-center justify-center">
                   <MessageCircle className="w-6 h-6 text-[#25D366]" />
@@ -277,7 +277,7 @@ export default function About() {
               </a>
               <a
                 href="mailto:hello@omanevents.live"
-                className="flex items-center gap-4 p-5 bg-[#14141C] rounded-2xl border border-white/5 hover:border-white/15 transition-all"
+                className="flex items-center gap-4 p-5 bg-card rounded-2xl border border-white/5 hover:border-white/15 transition-all"
               >
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                   <Mail className="w-6 h-6 text-primary" />

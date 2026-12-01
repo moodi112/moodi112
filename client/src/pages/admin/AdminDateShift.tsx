@@ -39,7 +39,7 @@ export default function AdminDateShift() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0B0F] text-white">
+    <div className="min-h-screen bg-background text-white">
       {/* Header */}
       <div className="border-b border-white/10 px-6 py-4 flex items-center gap-3">
         <Link href="/admin" className="text-white/50 hover:text-white transition-colors text-sm">Admin</Link>
@@ -56,7 +56,7 @@ export default function AdminDateShift() {
         </div>
 
         {/* Controls */}
-        <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5 space-y-5">
+        <div className="bg-card rounded-2xl p-6 border border-white/5 space-y-5">
           <div>
             <label className="block text-xs font-bold text-white/60 uppercase tracking-widest mb-2">
               Days to shift forward
@@ -113,7 +113,7 @@ export default function AdminDateShift() {
         </div>
 
         {/* Preview */}
-        <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+        <div className="bg-card rounded-2xl p-6 border border-white/5">
           <h2 className="text-sm font-bold text-white/60 uppercase tracking-widest mb-4">Preview</h2>
           {previewLoading ? (
             <div className="flex items-center gap-2 text-white/40 text-sm">

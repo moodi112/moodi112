@@ -34,7 +34,7 @@ export default function AdminInvestorEnquiries() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
       </div>
     );
@@ -42,7 +42,7 @@ export default function AdminInvestorEnquiries() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <p className="text-white/50 mb-4">Please sign in to access the admin area</p>
           <a href={getLoginUrl()} className="text-primary hover:underline">Sign In</a>
@@ -53,7 +53,7 @@ export default function AdminInvestorEnquiries() {
 
   if (user?.role !== "admin") {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <p className="text-white/50 mb-4">Access denied. Admin privileges required.</p>
           <Link href="/" className="text-primary hover:underline">Back to Home</Link>
@@ -67,7 +67,7 @@ export default function AdminInvestorEnquiries() {
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-20 pb-16">
         <div className="mt-6">
@@ -90,7 +90,7 @@ export default function AdminInvestorEnquiries() {
           </div>
 
           {/* Table */}
-          <div className="bg-[#14141C] rounded-2xl border border-white/5 overflow-hidden">
+          <div className="bg-card rounded-2xl border border-white/5 overflow-hidden">
             {isLoading ? (
               <div className="flex items-center justify-center py-16">
                 <div className="w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />

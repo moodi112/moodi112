@@ -7,9 +7,9 @@
  */
 export default function EventDetailSkeleton() {
   return (
-    <div className="min-h-screen bg-[#0B0B0F]">
+    <div className="min-h-screen bg-background">
       {/* Navigation placeholder */}
-      <div className="h-16 bg-[#0B0B0F]/80 border-b border-white/5" />
+      <div className="h-16 bg-background/80 border-b border-white/5" />
 
       {/* Hero image skeleton */}
       <div className="relative h-[50vh] sm:h-[60vh] overflow-hidden bg-white/5 animate-pulse">
@@ -22,7 +22,7 @@ export default function EventDetailSkeleton() {
           <div className="h-6 w-24 rounded-full bg-white/10" />
         </div>
         {/* Gradient overlay to match real hero */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0F] via-[#0B0B0F]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
       </div>
 
       <div className="container pb-32">

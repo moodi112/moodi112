@@ -43,7 +43,7 @@ function AdminSidebar() {
 
   return (
     <div className="w-56 shrink-0 hidden lg:block">
-      <div className="sticky top-24 bg-[#14141C] rounded-2xl border border-white/5 p-3">
+      <div className="sticky top-24 bg-card rounded-2xl border border-white/5 p-3">
         {navItems.map(({ href, icon: Icon, label, active }) => (
           <Link
             key={href}
@@ -179,14 +179,14 @@ export default function AdminPushBroadcast() {
   // ─── Auth guards ──────────────────────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
       </div>
     );
   }
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <p className="text-white/50 mb-4">Please sign in to access the admin area</p>
           <a href={getLoginUrl()} className="text-primary hover:underline">Sign In</a>
@@ -196,7 +196,7 @@ export default function AdminPushBroadcast() {
   }
   if (user?.role !== "admin") {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <p className="text-white/50 mb-4">Access denied. Admin privileges required.</p>
           <Link href="/" className="text-primary hover:underline">Go Home</Link>
@@ -209,7 +209,7 @@ export default function AdminPushBroadcast() {
   const canSend = title.trim().length > 0 && body.trim().length > 0 && (audience === "all" || !!selectedEventId);
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-20 pb-16">
         <div className="flex gap-6 mt-6">
@@ -240,7 +240,7 @@ export default function AdminPushBroadcast() {
               <div className="lg:col-span-2 space-y-5">
 
                 {/* Audience selector */}
-                <div className="bg-[#14141C] rounded-2xl border border-white/5 p-5">
+                <div className="bg-card rounded-2xl border border-white/5 p-5">
                   <h2 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
                     <Users className="w-4 h-4 text-primary" />
                     Target Audience
@@ -275,7 +275,7 @@ export default function AdminPushBroadcast() {
                         <select
                           value={selectedEventId ?? ""}
                           onChange={(e) => setSelectedEventId(e.target.value ? Number(e.target.value) : undefined)}
-                          className="w-full appearance-none bg-[#0B0B0F] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-primary/50 pr-10"
+                          className="w-full appearance-none bg-background border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-primary/50 pr-10"
                         >
                           <option value="">— Choose an event —</option>
                           {events?.map((ev) => (
@@ -291,7 +291,7 @@ export default function AdminPushBroadcast() {
                 </div>
 
                 {/* Notification content */}
-                <div className="bg-[#14141C] rounded-2xl border border-white/5 p-5 space-y-4">
+                <div className="bg-card rounded-2xl border border-white/5 p-5 space-y-4">
                   <h2 className="text-sm font-semibold text-white flex items-center gap-2">
                     <Bell className="w-4 h-4 text-primary" />
                     Notification Content
@@ -307,7 +307,7 @@ export default function AdminPushBroadcast() {
                       value={title}
                       onChange={(e) => setTitle(e.target.value.slice(0, 100))}
                       placeholder="e.g. Doors open in 1 hour!"
-                      className="w-full bg-[#0B0B0F] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-primary/50 transition-colors"
+                      className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-primary/50 transition-colors"
                     />
                   </div>
 
@@ -321,7 +321,7 @@ export default function AdminPushBroadcast() {
                       onChange={(e) => setBody(e.target.value.slice(0, 300))}
                       placeholder="e.g. Head to Gate B — your tickets are ready. Tap to view."
                       rows={3}
-                      className="w-full bg-[#0B0B0F] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-primary/50 transition-colors resize-none"
+                      className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-primary/50 transition-colors resize-none"
                     />
                   </div>
 
@@ -335,7 +335,7 @@ export default function AdminPushBroadcast() {
                       value={url}
                       onChange={(e) => setUrl(e.target.value)}
                       placeholder="/events/omani-fusion-fest-2026"
-                      className="w-full bg-[#0B0B0F] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-primary/50 transition-colors"
+                      className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-primary/50 transition-colors"
                     />
                   </div>
                 </div>
@@ -364,7 +364,7 @@ export default function AdminPushBroadcast() {
               <div className="space-y-5">
 
                 {/* Live preview */}
-                <div className="bg-[#14141C] rounded-2xl border border-white/5 p-5">
+                <div className="bg-card rounded-2xl border border-white/5 p-5">
                   <h2 className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4">Preview</h2>
                   <div className="bg-[#1E1E28] rounded-xl p-4 border border-white/5">
                     {/* Mock notification chrome */}
@@ -387,7 +387,7 @@ export default function AdminPushBroadcast() {
                 </div>
 
                 {/* Subscriber stats */}
-                <div className="bg-[#14141C] rounded-2xl border border-white/5 p-5">
+                <div className="bg-card rounded-2xl border border-white/5 p-5">
                   <h2 className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-4">Reach</h2>
                   <div className="text-center py-4">
                     <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3">
@@ -412,7 +412,7 @@ export default function AdminPushBroadcast() {
                 </div>
 
                 {/* Tips */}
-                <div className="bg-[#14141C] rounded-2xl border border-white/5 p-5">
+                <div className="bg-card rounded-2xl border border-white/5 p-5">
                   <h2 className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-3">Tips</h2>
                   <ul className="space-y-2 text-white/40 text-xs leading-relaxed">
                     <li>• Keep titles under 50 characters for best display on all devices.</li>
@@ -443,13 +443,13 @@ export default function AdminPushBroadcast() {
             </div>
 
             {!historyData || historyData.rows.length === 0 ? (
-              <div className="bg-[#14141C] rounded-2xl border border-white/5 p-8 text-center">
+              <div className="bg-card rounded-2xl border border-white/5 p-8 text-center">
                 <History className="w-8 h-8 text-white/10 mx-auto mb-3" />
                 <p className="text-white/30 text-sm">No broadcasts sent yet.</p>
                 <p className="text-white/20 text-xs mt-1">Your sent notifications will appear here.</p>
               </div>
             ) : (
-              <div className="bg-[#14141C] rounded-2xl border border-white/5 overflow-hidden">
+              <div className="bg-card rounded-2xl border border-white/5 overflow-hidden">
                 {/* Table header */}
                 <div className="grid grid-cols-[1fr_auto_auto_auto_auto] gap-4 px-5 py-3 border-b border-white/5 text-xs font-semibold text-white/30 uppercase tracking-wider">
                   <span>Notification</span>

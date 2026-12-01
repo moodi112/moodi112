@@ -11,7 +11,7 @@ export default function PaymentCancel() {
   const waMsg = `Hi! I cancelled my payment for order ${orderRef}. I'd like to try again or reserve via WhatsApp.`;
 
   return (
-    <div className="min-h-screen bg-[#0B0B0F]">
+    <div className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-32 pb-16 flex flex-col items-center justify-center min-h-[70vh]">
         <div className="text-center space-y-6 max-w-md">
@@ -34,7 +34,7 @@ export default function PaymentCancel() {
           </div>
 
           {/* Options */}
-          <div className="bg-[#14141C] rounded-2xl p-5 border border-white/8 text-left space-y-3">
+          <div className="bg-card rounded-2xl p-5 border border-white/8 text-left space-y-3">
             <p className="text-white/60 text-sm font-medium">What would you like to do?</p>
             <ul className="space-y-2 text-sm text-white/70">
               <li className="flex items-start gap-2">

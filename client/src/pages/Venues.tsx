@@ -12,7 +12,7 @@ export default function Venues() {
   const { data: venues, isLoading } = trpc.venues.list.useQuery();
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Helmet>
         <title>Venues in Oman — Concert Halls, Clubs &amp; Event Spaces</title>
         <meta name="description" content="Explore Oman's best event venues — from rooftop bars in Muscat to beachfront stages. Find upcoming events at each venue on omanevents.live." />
@@ -21,7 +21,7 @@ export default function Venues() {
       </Helmet>
       <Navigation />
       <div className="pt-20">
-        <div className="bg-[#14141C]/50 border-b border-white/5 py-8">
+        <div className="bg-card/50 border-b border-white/5 py-8">
           <div className="container">
             <h1 className="text-3xl font-black text-white mb-1">{t.venues_title}</h1>
             <p className="text-white/50 text-sm">{t.venues_subtitle}</p>

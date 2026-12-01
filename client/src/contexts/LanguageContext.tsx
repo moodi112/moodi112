@@ -963,7 +963,7 @@ const ar: Translations = {
   venues_view_map: "عرض على الخريطة",
   venues_no_events: "لا توجد فعاليات قادمة في هذا المكان",
 
-  about_title: "عن Oman Events",
+  about_title: "عن عُمان إيفنتس",
   about_subtitle: "المنصة الرائدة لاكتشاف الفعاليات وحجز التذاكر في عُمان",
   about_contact: "تواصل معنا",
   about_email: "البريد الإلكتروني",

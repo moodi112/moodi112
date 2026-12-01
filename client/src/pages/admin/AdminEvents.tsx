@@ -35,7 +35,7 @@ export default function AdminEvents() {
 
   if (loading || user?.role !== "admin") {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Navigation />
         <p className="text-white/50">Access denied</p>
       </div>
@@ -54,13 +54,13 @@ export default function AdminEvents() {
   };
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-20 pb-16">
         <div className="flex gap-6 mt-6">
           {/* Sidebar */}
           <div className="w-56 shrink-0 hidden lg:block">
-            <div className="sticky top-24 bg-[#14141C] rounded-2xl border border-white/5 p-3">
+            <div className="sticky top-24 bg-card rounded-2xl border border-white/5 p-3">
               {[
                 { href: "/admin", icon: LayoutDashboard, label: t.admin_dashboard },
                 { href: "/admin/events", icon: Calendar, label: t.admin_events },
@@ -84,7 +84,7 @@ export default function AdminEvents() {
               </Link>
             </div>
 
-            <div className="bg-[#14141C] rounded-2xl border border-white/5 overflow-hidden">
+            <div className="bg-card rounded-2xl border border-white/5 overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>

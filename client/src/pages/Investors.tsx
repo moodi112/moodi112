@@ -87,7 +87,7 @@ interface StatCardProps {
 function StatCard({ value, suffix, prefix = "", label, icon: Icon, color, inView, duration }: StatCardProps) {
   const count = useCountUp(value, duration ?? 1800, inView);
   return (
-    <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5 flag-stripe flex flex-col gap-3">
+    <div className="bg-card rounded-2xl p-6 border border-white/5 flag-stripe flex flex-col gap-3">
       <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${color}`}>
         <Icon className="w-5 h-5 text-white" />
       </div>
@@ -337,7 +337,7 @@ export default function Investors() {
   ];
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Helmet>
         <title>Invest in Oman Events — Oman's Fastest-Growing Ticketing Platform</title>
         <meta name="description" content="Join Oman's premier event ticketing platform as an investor. Explore our growth metrics, Vision 2040 alignment, and investment opportunities." />
@@ -349,7 +349,7 @@ export default function Investors() {
       {/* ─── HERO ─────────────────────────────────────────────────────────────── */}
       <section className="relative min-h-[88vh] flex items-center overflow-hidden">
         {/* Background gradient mesh */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0B0B0F] via-[#0d1a1a] to-[#0B0B0F]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-background via-[#0d1a1a] to-background" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-primary/8 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[600px] h-[400px] bg-accent/6 rounded-full blur-[100px] pointer-events-none" />
 
@@ -392,7 +392,7 @@ export default function Investors() {
       </section>
 
       {/* ─── STATS ────────────────────────────────────────────────────────────── */}
-      <section ref={statsRef} className="py-20 bg-[#0d0d12]">
+      <section ref={statsRef} className="py-20 bg-background">
         <div className="container">
           <h2 className="text-3xl font-black text-white mb-3">{t.inv_stats_title}</h2>
           <p className="text-white/50 mb-10 max-w-xl">{isRTL ? "أرقام حقيقية من منصة حقيقية" : "Real numbers from a real platform."}</p>
@@ -409,7 +409,7 @@ export default function Investors() {
           <p className="text-white/50 mb-10 max-w-xl">{t.inv_why_subtitle}</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {whyPoints.map((p) => (
-              <div key={p.title} className="bg-[#14141C] rounded-2xl p-6 border border-white/5 hover:border-primary/20 transition-colors">
+              <div key={p.title} className="bg-card rounded-2xl p-6 border border-white/5 hover:border-primary/20 transition-colors">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                   <p.icon className="w-5 h-5 text-primary" />
                 </div>
@@ -422,7 +422,7 @@ export default function Investors() {
       </section>
 
       {/* ─── FINTECH OPPORTUNITY ──────────────────────────────────────────────── */}
-      <section ref={fintechRef} className="py-20 bg-[#0d0d12]">
+      <section ref={fintechRef} className="py-20 bg-background">
         <div className="container">
           <div className="max-w-3xl mb-10">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-semibold mb-4">
@@ -434,7 +434,7 @@ export default function Investors() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {fintechStats.map((s) => (
-              <div key={s.label} className="bg-[#14141C] rounded-2xl p-5 border border-white/5">
+              <div key={s.label} className="bg-card rounded-2xl p-5 border border-white/5">
                 <div className="text-3xl font-black text-accent tabular-nums mb-2">
                   {s.value}{s.suffix}
                 </div>
@@ -484,7 +484,7 @@ export default function Investors() {
       </section>
 
       {/* ─── ENQUIRY FORM ─────────────────────────────────────────────────────── */}
-      <section id="enquiry-form" className="py-20 bg-[#0d0d12]">
+      <section id="enquiry-form" className="py-20 bg-background">
         <div className="container">
           <div className="max-w-2xl mx-auto">
             <div className="flex items-center gap-3 mb-3">
@@ -494,7 +494,7 @@ export default function Investors() {
               <h2 className="text-3xl font-black text-white">{t.inv_form_title}</h2>
             </div>
             <p className="text-white/50 mb-8">{t.inv_form_subtitle}</p>
-            <div className="bg-[#14141C] rounded-2xl p-6 sm:p-8 border border-white/5">
+            <div className="bg-card rounded-2xl p-6 sm:p-8 border border-white/5">
               <InvestorEnquiryForm />
             </div>
           </div>

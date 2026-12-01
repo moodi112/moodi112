@@ -216,7 +216,7 @@ export default function Organizers() {
         {/* Background glow */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-primary/10 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[300px] bg-[#C5A028]/8 rounded-full blur-[100px]" />
+          <div className="absolute bottom-0 right-1/4 w-[400px] h-[300px] bg-primary/8 rounded-full blur-[100px]" />
         </div>
         <div className="container relative">
           <div className="max-w-3xl mx-auto text-center">
@@ -367,10 +367,10 @@ export default function Organizers() {
       {/* ─── Social Proof / Testimonial placeholder ───────────────────────── */}
       <section className="py-16">
         <div className="container">
-          <div className="max-w-2xl mx-auto rounded-2xl bg-gradient-to-br from-primary/10 to-[#C5A028]/5 border border-primary/20 p-8 text-center">
+          <div className="max-w-2xl mx-auto rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 p-8 text-center">
             <div className="flex justify-center gap-1 mb-4">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 text-[#C5A028] fill-[#C5A028]" />
+                <Star key={i} className="w-5 h-5 text-primary fill-primary" />
               ))}
             </div>
             <blockquote className="text-white/80 text-lg italic mb-4">
@@ -483,7 +483,7 @@ export default function Organizers() {
                       className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-primary/50 transition-colors"
                     >
                       {EVENT_TYPES.map((et) => (
-                        <option key={et.value} value={et.value} className="bg-[#0d1117]">{et.label}</option>
+                        <option key={et.value} value={et.value} className="bg-background">{et.label}</option>
                       ))}
                     </select>
                   </div>
@@ -495,9 +495,9 @@ export default function Organizers() {
                       onChange={(e) => setForm({ ...form, expectedAttendees: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-primary/50 transition-colors"
                     >
-                      <option value="" className="bg-[#0d1117]">Select range</option>
+                      <option value="" className="bg-background">Select range</option>
                       {ATTENDEE_RANGES.map((r) => (
-                        <option key={r} value={r} className="bg-[#0d1117]">{r}</option>
+                        <option key={r} value={r} className="bg-background">{r}</option>
                       ))}
                     </select>
                   </div>

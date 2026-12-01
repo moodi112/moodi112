@@ -59,7 +59,7 @@ export default function PaymentSuccess() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0B0F]">
+    <div className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-32 pb-16 flex flex-col items-center justify-center min-h-[70vh]">
         {state === "verifying" && (

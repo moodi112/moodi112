@@ -114,7 +114,7 @@ function KpiCard({
     <div
       className={`relative rounded-2xl p-5 border overflow-hidden transition-all duration-300 ${
         pulse
-          ? "border-primary/40 shadow-[0_0_20px_rgba(0,229,255,0.12)]"
+          ? "border-primary/40 shadow-[0_0_20px_rgba(212,169,60,0.12)]"
           : "border-white/8"
       }`}
       style={{ background: "#14141C" }}
@@ -178,7 +178,7 @@ function ActivityItem({
         </div>
       </div>
       <div className="text-right shrink-0">
-        <div className="text-sm font-bold text-[#F5C542]">
+        <div className="text-sm font-bold text-primary">
           {fmtOMR(item.totalAmount)}
         </div>
         <div className="text-[10px] text-white/30">{timeAgo(item.timestamp)}</div>
@@ -355,7 +355,7 @@ export default function AdminAnalytics() {
   }, [stats, breakdownQuery.data]);
 
   const CHART_COLORS = [
-    "#00E5FF",
+    "#D4A93C",
     "#F5C542",
     "#a78bfa",
     "#34d399",
@@ -364,9 +364,9 @@ export default function AdminAnalytics() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0B0B0F]">
+    <div className="min-h-screen bg-background">
       {/* Sticky Header */}
-      <div className="border-b border-white/8 bg-[#14141C]/80 backdrop-blur-sm sticky top-0 z-20">
+      <div className="border-b border-white/8 bg-card/80 backdrop-blur-sm sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link
@@ -406,7 +406,7 @@ export default function AdminAnalytics() {
             value={stats.totalTicketsSold}
             subLabel="All events"
             icon={Ticket}
-            color="bg-[#F5C542]/20 text-[#F5C542]"
+            color="bg-primary/20 text-primary"
             pulse={!!latestSale}
             format="number"
           />
@@ -430,7 +430,7 @@ export default function AdminAnalytics() {
 
         {/* ── Secondary KPIs ── */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl p-4 border border-white/8 bg-[#14141C]">
+          <div className="rounded-2xl p-4 border border-white/8 bg-card">
             <div className="flex items-center gap-2 mb-2">
               <TrendingUp className="w-4 h-4 text-emerald-400" />
               <span className="text-xs text-white/50 font-medium">
@@ -447,9 +447,9 @@ export default function AdminAnalytics() {
               />
             </div>
           </div>
-          <div className="rounded-2xl p-4 border border-white/8 bg-[#14141C]">
+          <div className="rounded-2xl p-4 border border-white/8 bg-card">
             <div className="flex items-center gap-2 mb-2">
-              <DollarSign className="w-4 h-4 text-[#F5C542]" />
+              <DollarSign className="w-4 h-4 text-primary" />
               <span className="text-xs text-white/50 font-medium">
                 Avg. Order Value
               </span>
@@ -460,7 +460,7 @@ export default function AdminAnalytics() {
                 : "—"}
             </div>
           </div>
-          <div className="rounded-2xl p-4 border border-white/8 bg-[#14141C]">
+          <div className="rounded-2xl p-4 border border-white/8 bg-card">
             <div className="flex items-center gap-2 mb-2">
               <Ticket className="w-4 h-4 text-primary" />
               <span className="text-xs text-white/50 font-medium">
@@ -473,7 +473,7 @@ export default function AdminAnalytics() {
                 : "—"}
             </div>
           </div>
-          <div className="rounded-2xl p-4 border border-white/8 bg-[#14141C]">
+          <div className="rounded-2xl p-4 border border-white/8 bg-card">
             <div className="flex items-center gap-2 mb-2">
               <Clock className="w-4 h-4 text-purple-400" />
               <span className="text-xs text-white/50 font-medium">
@@ -501,7 +501,7 @@ export default function AdminAnalytics() {
         {/* ── Revenue Chart + Live Feed ── */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Chart */}
-          <div className="lg:col-span-2 rounded-2xl border border-white/8 bg-[#14141C] p-6">
+          <div className="lg:col-span-2 rounded-2xl border border-white/8 bg-card p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div>
                 <h2 className="text-base font-bold text-white">
@@ -573,12 +573,12 @@ export default function AdminAnalytics() {
                     >
                       <stop
                         offset="5%"
-                        stopColor="#00E5FF"
+                        stopColor="#D4A93C"
                         stopOpacity={0.3}
                       />
                       <stop
                         offset="95%"
-                        stopColor="#00E5FF"
+                        stopColor="#D4A93C"
                         stopOpacity={0}
                       />
                     </linearGradient>
@@ -627,11 +627,11 @@ export default function AdminAnalytics() {
                       type="monotone"
                       dataKey="revenue"
                       name="Revenue (OMR)"
-                      stroke="#00E5FF"
+                      stroke="#D4A93C"
                       strokeWidth={2}
                       fill="url(#gradRevenue)"
                       dot={false}
-                      activeDot={{ r: 4, fill: "#00E5FF" }}
+                      activeDot={{ r: 4, fill: "#D4A93C" }}
                     />
                   ) : (
                     <Area
@@ -651,7 +651,7 @@ export default function AdminAnalytics() {
           </div>
 
           {/* Live Activity Feed */}
-          <div className="rounded-2xl border border-white/8 bg-[#14141C] flex flex-col overflow-hidden">
+          <div className="rounded-2xl border border-white/8 bg-card flex flex-col overflow-hidden">
             <div className="px-5 py-4 border-b border-white/8 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-primary" />
@@ -682,7 +682,7 @@ export default function AdminAnalytics() {
         </div>
 
         {/* ── Event Breakdown Table ── */}
-        <div className="rounded-2xl border border-white/8 bg-[#14141C] overflow-hidden">
+        <div className="rounded-2xl border border-white/8 bg-card overflow-hidden">
           <div className="px-6 py-4 border-b border-white/8 flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-white">
@@ -750,7 +750,7 @@ export default function AdminAnalytics() {
                         </div>
                       </td>
                       <td className="px-4 py-4 text-right">
-                        <span className="text-[#F5C542] font-bold text-sm">
+                        <span className="text-primary font-bold text-sm">
                           {fmtOMR(row.revenue)}
                         </span>
                       </td>
@@ -776,7 +776,7 @@ export default function AdminAnalytics() {
                                     ? "#FF3B30"
                                     : row.soldPct >= 60
                                     ? "#F5C542"
-                                    : "#00E5FF",
+                                    : "#D4A93C",
                               }}
                             />
                           </div>
@@ -785,7 +785,7 @@ export default function AdminAnalytics() {
                               row.soldPct >= 80
                                 ? "text-red-400"
                                 : row.soldPct >= 60
-                                ? "text-[#F5C542]"
+                                ? "text-primary"
                                 : "text-white/50"
                             }`}
                           >
@@ -804,7 +804,7 @@ export default function AdminAnalytics() {
         {/* ── UTM Sources + Revenue Bar Chart ── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* UTM Table */}
-          <div className="rounded-2xl border border-white/8 bg-[#14141C] overflow-hidden">
+          <div className="rounded-2xl border border-white/8 bg-card overflow-hidden">
             <div className="px-6 py-4 border-b border-white/8">
               <h2 className="text-base font-bold text-white flex items-center gap-2">
                 <Tag className="w-4 h-4 text-primary" />
@@ -843,7 +843,7 @@ export default function AdminAnalytics() {
                       )}
                     </div>
                     <div className="text-right">
-                      <div className="text-sm font-bold text-[#F5C542]">
+                      <div className="text-sm font-bold text-primary">
                         {fmtOMR(row.revenue)}
                       </div>
                       <div className="text-xs text-white/30">
@@ -857,7 +857,7 @@ export default function AdminAnalytics() {
           </div>
 
           {/* Revenue by Event Bar Chart */}
-          <div className="rounded-2xl border border-white/8 bg-[#14141C] p-6">
+          <div className="rounded-2xl border border-white/8 bg-card p-6">
             <h2 className="text-base font-bold text-white mb-1">
               Revenue by Event
             </h2>

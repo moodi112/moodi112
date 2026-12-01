@@ -74,7 +74,7 @@ export default function Checkout() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F]">
+      <div className="min-h-screen bg-background">
         <Navigation />
         <div className="container pt-24 pb-16">
           <div className="skeleton h-96 rounded-2xl" />
@@ -85,7 +85,7 @@ export default function Checkout() {
 
   if (!eventData) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Navigation />
         <div className="text-center">
           <p className="text-white/50 mb-4">{t.common_error}</p>
@@ -225,7 +225,7 @@ export default function Checkout() {
   const whatsappMsg = `Hi! I'd like to reserve ${totalTickets} ticket(s) for "${event.title}". Total: ${total.toFixed(3)} OMR. Name: ${form.name || "[Your Name]"}, Email: ${form.email || "[Your Email]"}`;
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-20 pb-16 lg:pb-16 pb-28">
         {/* Header */}
@@ -271,7 +271,7 @@ export default function Checkout() {
             {step === 1 && (
               <>
                 {/* Ticket selection */}
-                <div className="bg-[#14141C] rounded-2xl p-6 border border-white/8">
+                <div className="bg-card rounded-2xl p-6 border border-white/8">
                   <h2 className="font-bold text-white mb-4 flex items-center gap-2">
                     <Ticket className="w-5 h-5 text-primary" />
                     Select Tickets
@@ -318,7 +318,7 @@ export default function Checkout() {
                 </div>
 
                 {/* Contact details */}
-                <div className="bg-[#14141C] rounded-2xl p-6 border border-white/8">
+                <div className="bg-card rounded-2xl p-6 border border-white/8">
                   <h2 className="font-bold text-white mb-4">{t.checkout_step1}</h2>
                   <p className="text-white/70 text-xs mb-4">{t.checkout_guest_note}</p>
                   <div className="space-y-4">
@@ -345,7 +345,7 @@ export default function Checkout() {
                 </div>
 
                 {/* Promo code */}
-                <div className="bg-[#14141C] rounded-2xl p-6 border border-white/8">
+                <div className="bg-card rounded-2xl p-6 border border-white/8">
                   <h2 className="font-bold text-white mb-4 flex items-center gap-2">
                     <Tag className="w-5 h-5 text-accent" />
                     {t.checkout_promo}
@@ -356,13 +356,16 @@ export default function Checkout() {
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                       placeholder="OMAN2025"
+                      aria-label={t.checkout_promo}
+                      dir="ltr"
                       disabled={!!promoApplied}
-                      className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 outline-none focus:border-primary/50 transition-all disabled:opacity-50"
+                      className="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/20 outline-none focus:border-primary/50 transition-all disabled:opacity-50"
                     />
                     <button
+                      type="button"
                       onClick={handleApplyPromo}
                       disabled={!!promoApplied || validatePromo.isPending}
-                      className="px-4 py-2.5 rounded-xl bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20 transition-all disabled:opacity-50"
+                      className="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20 transition-all disabled:opacity-50"
                     >
                       {t.checkout_promo_apply}
                     </button>
@@ -371,7 +374,7 @@ export default function Checkout() {
                   {promoApplied && (
                     <p className="text-green-400 text-xs mt-2 flex items-center gap-1">
                       <CheckCircle className="w-3 h-3" />
-                      {t.checkout_promo_applied} — {promoApplied.type === "percentage" ? `${promoApplied.discount}% off` : `${promoApplied.discount.toFixed(3)} OMR off`}
+                      {t.checkout_promo_applied} — {promoApplied.type === "percent" ? `${promoApplied.discount}% off` : `${promoApplied.discount.toFixed(3)} OMR off`}
                     </p>
                   )}
                 </div>
@@ -389,7 +392,7 @@ export default function Checkout() {
             {step === 2 && (
               <>
                 {/* Payment method */}
-                <div className="bg-[#14141C] rounded-2xl p-6 border border-white/8">
+                <div className="bg-card rounded-2xl p-6 border border-white/8">
                   <h2 className="font-bold text-white mb-4 flex items-center gap-2">
                     <CreditCard className="w-5 h-5 text-primary" />
                     {t.checkout_payment_method}
@@ -577,7 +580,7 @@ export default function Checkout() {
 
           {/* Order Summary */}
           <div>
-            <div className="sticky top-24 bg-[#14141C] rounded-2xl p-5 border border-white/8">
+            <div className="sticky top-24 bg-card rounded-2xl p-5 border border-white/8">
               <h3 className="font-bold text-white mb-4">{t.checkout_order_summary}</h3>
               <div className="flex items-center gap-3 mb-4 pb-4 border-b border-white/5">
                 <img
@@ -652,7 +655,7 @@ export default function Checkout() {
         </div>
       </div>
       {/* Mobile sticky total + pay bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0B0B0F]/95 backdrop-blur-xl border-t border-white/10 px-4 py-3 flex items-center gap-3">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-xl border-t border-white/10 px-4 py-3 flex items-center gap-3">
         <div className="flex-1">
           <div className="text-xs text-white/50">{t.checkout_total}</div>
           <div className="text-white font-bold text-sm">{total.toFixed(3)} <span className="text-white/60 text-xs">{t.common_omr}</span></div>

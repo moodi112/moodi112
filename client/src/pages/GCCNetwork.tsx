@@ -356,7 +356,7 @@ export default function GCCNetwork() {
   ];
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Helmet>
         <title>{isRTL ? "شبكة الخليج — أحداث عُمان" : "GCC Network — Oman Events"}</title>
         <meta
@@ -415,7 +415,7 @@ export default function GCCNetwork() {
       </section>
 
       {/* ── Countries Grid ───────────────────────────────────────────────────── */}
-      <section id="countries" className="py-20 px-4 bg-[#0E0E16]" ref={countriesRef}>
+      <section id="countries" className="py-20 px-4 bg-background" ref={countriesRef}>
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
@@ -471,7 +471,7 @@ export default function GCCNetwork() {
                   <div className={`w-10 h-10 rounded-full border-2 flex items-center justify-center z-10 ${
                     done
                       ? "bg-primary border-primary"
-                      : "bg-[#0B0B0F] border-white/20"
+                      : "bg-background border-white/20"
                   }`}>
                     {done ? (
                       <CheckCircle2 className="w-5 h-5 text-white" />
@@ -491,7 +491,7 @@ export default function GCCNetwork() {
       </section>
 
       {/* ── Pillars ──────────────────────────────────────────────────────────── */}
-      <section className="py-20 px-4 bg-[#0E0E16]" ref={pillarsRef}>
+      <section className="py-20 px-4 bg-background" ref={pillarsRef}>
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
@@ -506,7 +506,7 @@ export default function GCCNetwork() {
 
           <div className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-700 ${pillarsInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             {pillars.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-[#14141C] rounded-2xl p-6 border border-white/5 hover:border-primary/20 transition-colors group">
+              <div key={title} className="bg-card rounded-2xl p-6 border border-white/5 hover:border-primary/20 transition-colors group">
                 <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center mb-4 group-hover:bg-primary/25 transition-colors">
                   <Icon className="w-5 h-5 text-primary" />
                 </div>
@@ -533,7 +533,7 @@ export default function GCCNetwork() {
               { value: "18%", label: isRTL ? "معدل النمو السنوي للقطاع" : "Annual Sector Growth Rate", icon: Rocket, color: "text-green-400" },
               { value: "6", label: isRTL ? "دول أعضاء في مجلس التعاون" : "GCC Member States", icon: MapPin, color: "text-blue-400" },
             ].map(({ value, label, icon: Icon, color }) => (
-              <div key={label} className="bg-[#14141C] rounded-2xl p-6 border border-white/5 text-center">
+              <div key={label} className="bg-card rounded-2xl p-6 border border-white/5 text-center">
                 <Icon className={`w-6 h-6 mx-auto mb-3 ${color}`} />
                 <p className={`text-3xl font-black ${color} mb-1`}>{value}</p>
                 <p className="text-sm text-white/50">{label}</p>
@@ -544,7 +544,7 @@ export default function GCCNetwork() {
       </section>
 
       {/* ── Contact Form ─────────────────────────────────────────────────────── */}
-      <section id="contact" className="py-20 px-4 bg-[#0E0E16]">
+      <section id="contact" className="py-20 px-4 bg-background">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-5">
@@ -561,7 +561,7 @@ export default function GCCNetwork() {
             </p>
           </div>
 
-          <div className="bg-[#14141C] rounded-2xl p-8 border border-white/5">
+          <div className="bg-card rounded-2xl p-8 border border-white/5">
             <GCCContactForm />
           </div>
         </div>

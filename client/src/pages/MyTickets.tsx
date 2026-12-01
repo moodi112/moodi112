@@ -83,7 +83,7 @@ function printTicket(qrCode: string, eventTitle: string, ref: string, tierName: 
   win.document.write(`
     <!DOCTYPE html><html><head><title>Ticket — ${ref}</title>
     <style>
-      body { font-family: sans-serif; background: #0B0B0F; color: #fff; padding: 40px; text-align: center; }
+      body { font-family: sans-serif; background: #0E0D12; color: #F4F1EA; padding: 40px; text-align: center; }
       .card { background: #1a1a2e; border: 1px solid #C5A028; border-radius: 16px; padding: 32px; max-width: 400px; margin: 0 auto; }
       h1 { color: #C5A028; font-size: 1.4rem; margin-bottom: 4px; }
       .ref { color: #aaa; font-size: 0.85rem; margin-bottom: 16px; }
@@ -244,7 +244,7 @@ function OrderCard({ order, language, t }: OrderCardProps) {
 
           <div className="mt-2 flex items-center gap-3 flex-wrap">
             <span className="text-white/40 text-xs">{t.my_tickets_order_ref}: <span className="text-white/70 font-mono">{order.reference}</span></span>
-            <span className="text-white/40 text-xs">{t.my_tickets_total}: <span className="text-[#C5A028] font-bold">{parseFloat(order.total).toFixed(3)} {order.currency}</span></span>
+            <span className="text-white/40 text-xs">{t.my_tickets_total}: <span className="text-primary font-bold">{parseFloat(order.total).toFixed(3)} {order.currency}</span></span>
           </div>
         </div>
       </div>
@@ -353,7 +353,7 @@ function OrderCard({ order, language, t }: OrderCardProps) {
                 <span className="text-white/60 text-xs">
                   {t.my_tickets_attendee} #{i + 1}
                   {attendee.tierName && (
-                    <span className="ml-2 text-[#C5A028]">· {attendee.tierName}</span>
+                    <span className="ml-2 text-primary">· {attendee.tierName}</span>
                   )}
                 </span>
                 {attendee.checkedIn ? (
@@ -454,7 +454,7 @@ function PendingOrdersTab({ orders, loading, onRefresh, onRemove }: PendingOrder
       {orders.map((order) => (
         <div
           key={order.id}
-          className="bg-[#14141C] rounded-2xl border border-white/5 p-5"
+          className="bg-card rounded-2xl border border-white/5 p-5"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1 min-w-0">
@@ -530,7 +530,7 @@ export default function MyTickets() {
   ];
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
 
       <div className="container pt-24 pb-20">

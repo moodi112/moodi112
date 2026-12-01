@@ -197,17 +197,17 @@ export default function AdminQRScanner() {
   // Auth guard
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#00E5FF]" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
   if (!user || user.role !== "admin") {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center text-white">
+      <div className="min-h-screen bg-background flex items-center justify-center text-white">
         <div className="text-center">
           <p className="text-lg mb-4">Admin access required</p>
-          <a href={getLoginUrl()} className="text-[#00E5FF] underline">Sign in</a>
+          <a href={getLoginUrl()} className="text-primary underline">Sign in</a>
         </div>
       </div>
     );
@@ -360,9 +360,9 @@ export default function AdminQRScanner() {
 
   // ─── Render ─────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-[#0B0B0F] text-white">
+    <div className="min-h-screen bg-background text-white">
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-[#0B0B0F]/95 backdrop-blur border-b border-white/10">
+      <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b border-white/10">
         <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
           <Link href="/admin">
             <Button variant="ghost" size="icon" className="text-[#A0A0AD] hover:text-white">
@@ -392,7 +392,7 @@ export default function AdminQRScanner() {
       <div className="max-w-lg mx-auto px-4 py-4 space-y-4">
 
         {/* Event Selector */}
-        <div className="bg-[#14141C] rounded-xl p-4 border border-white/10">
+        <div className="bg-card rounded-xl p-4 border border-white/10">
           <label className="text-xs text-[#A0A0AD] uppercase tracking-wider mb-2 block">
             Scanning for Event
           </label>
@@ -400,10 +400,10 @@ export default function AdminQRScanner() {
             value={selectedEventId?.toString() ?? "all"}
             onValueChange={v => setSelectedEventId(v === "all" ? undefined : Number(v))}
           >
-            <SelectTrigger className="bg-[#0B0B0F] border-white/10 text-white">
+            <SelectTrigger className="bg-background border-white/10 text-white">
               <SelectValue placeholder="All events" />
             </SelectTrigger>
-            <SelectContent className="bg-[#14141C] border-white/10">
+            <SelectContent className="bg-card border-white/10">
               <SelectItem value="all" className="text-white">All Events</SelectItem>
               {events?.map(e => (
                 <SelectItem key={e.id} value={e.id.toString()} className="text-white">
@@ -416,30 +416,30 @@ export default function AdminQRScanner() {
 
         {/* Stats Strip */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="bg-[#14141C] rounded-xl p-3 border border-white/10 text-center">
-            <p className="text-2xl font-bold text-[#00E5FF]">{checkedIn}</p>
+          <div className="bg-card rounded-xl p-3 border border-white/10 text-center">
+            <p className="text-2xl font-bold text-primary">{checkedIn}</p>
             <p className="text-xs text-[#A0A0AD] mt-0.5">Checked In</p>
           </div>
-          <div className="bg-[#14141C] rounded-xl p-3 border border-white/10 text-center">
+          <div className="bg-card rounded-xl p-3 border border-white/10 text-center">
             <p className="text-2xl font-bold text-white">{total}</p>
             <p className="text-xs text-[#A0A0AD] mt-0.5">Total Tickets</p>
           </div>
-          <div className="bg-[#14141C] rounded-xl p-3 border border-white/10 text-center">
-            <p className="text-2xl font-bold text-[#F5C542]">{pct}%</p>
+          <div className="bg-card rounded-xl p-3 border border-white/10 text-center">
+            <p className="text-2xl font-bold text-primary">{pct}%</p>
             <p className="text-xs text-[#A0A0AD] mt-0.5">Attendance</p>
           </div>
         </div>
 
         {/* Attendance Progress Bar */}
         {total > 0 && (
-          <div className="bg-[#14141C] rounded-xl p-4 border border-white/10">
+          <div className="bg-card rounded-xl p-4 border border-white/10">
             <div className="flex justify-between text-xs text-[#A0A0AD] mb-2">
               <span>Attendance Progress</span>
               <span>{checkedIn} / {total}</span>
             </div>
             <div className="h-2 bg-white/10 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#00E5FF] to-[#F5C542] rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-primary to-primary rounded-full transition-all duration-500"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -447,7 +447,7 @@ export default function AdminQRScanner() {
         )}
 
         {/* Camera Viewfinder */}
-        <div className="bg-[#14141C] rounded-xl border border-white/10 overflow-hidden">
+        <div className="bg-card rounded-xl border border-white/10 overflow-hidden">
           <div className="relative aspect-square bg-black">
             {/* Video element */}
             <video
@@ -462,12 +462,12 @@ export default function AdminQRScanner() {
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="relative w-56 h-56">
                   {/* Corner brackets */}
-                  <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#00E5FF] rounded-tl-lg" />
-                  <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#00E5FF] rounded-tr-lg" />
-                  <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-[#00E5FF] rounded-bl-lg" />
-                  <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-[#00E5FF] rounded-br-lg" />
+                  <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary rounded-tl-lg" />
+                  <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary rounded-tr-lg" />
+                  <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary rounded-bl-lg" />
+                  <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary rounded-br-lg" />
                   {/* Scan line animation */}
-                  <div className="absolute left-2 right-2 h-0.5 bg-[#00E5FF]/70 animate-bounce" style={{ top: "50%" }} />
+                  <div className="absolute left-2 right-2 h-0.5 bg-primary/70 animate-bounce" style={{ top: "50%" }} />
                 </div>
               </div>
             )}
@@ -475,7 +475,7 @@ export default function AdminQRScanner() {
             {/* Processing spinner */}
             {isProcessing && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/60 z-20">
-                <Loader2 className="w-12 h-12 animate-spin text-[#00E5FF]" />
+                <Loader2 className="w-12 h-12 animate-spin text-primary" />
               </div>
             )}
 
@@ -488,14 +488,14 @@ export default function AdminQRScanner() {
 
             {/* Camera off state */}
             {!cameraActive && !cameraError && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#0B0B0F]">
-                <div className="w-20 h-20 rounded-full bg-[#14141C] border border-white/10 flex items-center justify-center">
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-background">
+                <div className="w-20 h-20 rounded-full bg-card border border-white/10 flex items-center justify-center">
                   <Camera className="w-10 h-10 text-[#A0A0AD]" />
                 </div>
                 <p className="text-[#A0A0AD] text-sm">Camera is off</p>
                 <Button
                   onClick={startCamera}
-                  className="bg-[#00E5FF] text-black hover:bg-[#00E5FF]/90 font-semibold"
+                  className="bg-primary text-black hover:bg-primary/90 font-semibold"
                 >
                   <Camera className="w-4 h-4 mr-2" />
                   Start Camera
@@ -505,7 +505,7 @@ export default function AdminQRScanner() {
 
             {/* Camera error state */}
             {cameraError && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#0B0B0F] p-6">
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-background p-6">
                 <CameraOff className="w-12 h-12 text-red-400" />
                 <p className="text-red-400 text-sm text-center">{cameraError}</p>
                 <Button
@@ -534,7 +534,7 @@ export default function AdminQRScanner() {
             ) : (
               <Button
                 onClick={startCamera}
-                className="flex-1 bg-[#00E5FF] text-black hover:bg-[#00E5FF]/90 font-semibold"
+                className="flex-1 bg-primary text-black hover:bg-primary/90 font-semibold"
               >
                 <Camera className="w-4 h-4 mr-2" />
                 Start Camera
@@ -552,7 +552,7 @@ export default function AdminQRScanner() {
         </div>
 
         {/* Manual Input */}
-        <div className="bg-[#14141C] rounded-xl p-4 border border-white/10">
+        <div className="bg-card rounded-xl p-4 border border-white/10">
           <p className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
             <Search className="w-4 h-4 text-[#A0A0AD]" />
             Manual Check-In
@@ -562,24 +562,24 @@ export default function AdminQRScanner() {
               value={manualInput}
               onChange={e => setManualInput(e.target.value)}
               placeholder="Enter QR code or order reference…"
-              className="flex-1 bg-[#0B0B0F] border-white/10 text-white placeholder:text-[#A0A0AD]"
+              className="flex-1 bg-background border-white/10 text-white placeholder:text-[#A0A0AD]"
             />
             <Button
               type="submit"
               disabled={!manualInput.trim() || isProcessing}
-              className="bg-[#00E5FF] text-black hover:bg-[#00E5FF]/90 font-semibold"
+              className="bg-primary text-black hover:bg-primary/90 font-semibold"
             >
               {isProcessing ? <Loader2 className="w-4 h-4 animate-spin" /> : "Check In"}
             </Button>
           </form>
           <p className="text-xs text-[#A0A0AD] mt-2">
-            Accepts QR codes (e.g. <code className="text-[#00E5FF]">QR-XXXXXXXXXXXXXXXX</code>) or order references (e.g. <code className="text-[#00E5FF]">OE-XXXXXXXX</code>)
+            Accepts QR codes (e.g. <code className="text-primary">QR-XXXXXXXXXXXXXXXX</code>) or order references (e.g. <code className="text-primary">OE-XXXXXXXX</code>)
           </p>
         </div>
 
         {/* Recent Scans */}
         {history.length > 0 && (
-          <div className="bg-[#14141C] rounded-xl p-4 border border-white/10">
+          <div className="bg-card rounded-xl p-4 border border-white/10">
             <div className="flex items-center justify-between mb-3">
               <p className="text-sm font-semibold text-white flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#A0A0AD]" />
@@ -598,23 +598,23 @@ export default function AdminQRScanner() {
         )}
 
         {/* Instructions */}
-        <div className="bg-[#14141C]/50 rounded-xl p-4 border border-white/5">
+        <div className="bg-card/50 rounded-xl p-4 border border-white/5">
           <p className="text-xs font-semibold text-[#A0A0AD] uppercase tracking-wider mb-3">How to use</p>
           <div className="space-y-2 text-xs text-[#A0A0AD]">
             <p className="flex items-start gap-2">
-              <span className="w-5 h-5 rounded-full bg-[#00E5FF]/20 text-[#00E5FF] flex items-center justify-center flex-shrink-0 font-bold">1</span>
+              <span className="w-5 h-5 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 font-bold">1</span>
               Select the event you are scanning for from the dropdown above.
             </p>
             <p className="flex items-start gap-2">
-              <span className="w-5 h-5 rounded-full bg-[#00E5FF]/20 text-[#00E5FF] flex items-center justify-center flex-shrink-0 font-bold">2</span>
+              <span className="w-5 h-5 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 font-bold">2</span>
               Tap <strong className="text-white">Start Camera</strong> and point it at the attendee's QR code ticket.
             </p>
             <p className="flex items-start gap-2">
-              <span className="w-5 h-5 rounded-full bg-[#00E5FF]/20 text-[#00E5FF] flex items-center justify-center flex-shrink-0 font-bold">3</span>
+              <span className="w-5 h-5 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 font-bold">3</span>
               <strong className="text-emerald-400">Green</strong> = valid check-in · <strong className="text-amber-400">Yellow</strong> = already scanned · <strong className="text-red-400">Red</strong> = invalid.
             </p>
             <p className="flex items-start gap-2">
-              <span className="w-5 h-5 rounded-full bg-[#00E5FF]/20 text-[#00E5FF] flex items-center justify-center flex-shrink-0 font-bold">4</span>
+              <span className="w-5 h-5 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 font-bold">4</span>
               Use the manual input below if the camera cannot read the QR code.
             </p>
           </div>

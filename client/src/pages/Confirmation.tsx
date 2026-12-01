@@ -41,7 +41,7 @@ export default function Confirmation() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F]">
+      <div className="min-h-screen bg-background">
         <Navigation />
         <div className="container pt-24 pb-16 text-center">
           <div className="w-16 h-16 border-2 border-primary/30 border-t-primary rounded-full animate-spin mx-auto mb-4" />
@@ -53,7 +53,7 @@ export default function Confirmation() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#0B0B0F]">
+      <div className="min-h-screen bg-background">
         <Navigation />
         <div className="container pt-24 pb-16 text-center">
           <p className="text-white/50 mb-4">{t.common_error}</p>
@@ -118,8 +118,8 @@ export default function Confirmation() {
       <html><head><title>Ticket ${ticketNum} - ${event?.title}</title>
       <style>
         body { font-family: Arial, sans-serif; padding: 40px; background: #fff; color: #111; }
-        .ticket { border: 2px solid #1B4D4A; border-radius: 16px; padding: 32px; max-width: 480px; margin: 0 auto; }
-        .title { font-size: 22px; font-weight: 900; color: #1B4D4A; margin-bottom: 4px; }
+        .ticket { border: 2px solid #8A6A12; border-radius: 16px; padding: 32px; max-width: 480px; margin: 0 auto; }
+        .title { font-size: 22px; font-weight: 900; color: #8A6A12; margin-bottom: 4px; }
         .meta { color: #555; font-size: 14px; margin-bottom: 24px; }
         .qr-label { font-family: monospace; font-size: 13px; color: #333; text-align: center; margin-top: 12px; }
         .ref { font-size: 12px; color: #888; margin-top: 16px; }
@@ -149,7 +149,7 @@ export default function Confirmation() {
   };
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
 
       {/* Confetti burst animation */}
@@ -162,7 +162,7 @@ export default function Confirmation() {
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `-${Math.random() * 20}px`,
-                backgroundColor: ["#C5A028", "#1B4D4A", "#fff", "#F5C542", "#4ade80", "#f87171"][i % 6],
+                backgroundColor: ["#D4A93C", "#E8C25E", "#F4F1EA", "#8A6A12", "#3FA7A0", "#C8553D"][i % 6],
                 animation: `confetti-fall ${1.5 + Math.random() * 2}s ease-in forwards`,
                 animationDelay: `${Math.random() * 0.8}s`,
                 transform: `rotate(${Math.random() * 360}deg)`,
@@ -201,7 +201,7 @@ export default function Confirmation() {
             {attendees.map((attendee, i) => (
               <div
                 key={attendee.id}
-                className="bg-[#14141C] border border-white/10 rounded-2xl overflow-hidden"
+                className="bg-card border border-white/10 rounded-2xl overflow-hidden"
               >
                 {/* Ticket header */}
                 <div className="bg-gradient-to-r from-primary/10 to-transparent p-4 border-b border-white/5">
@@ -268,7 +268,7 @@ export default function Confirmation() {
           {/* Actions */}
           <div className="space-y-4">
             {/* Add to Calendar */}
-            <div className="bg-[#14141C] border border-white/10 rounded-2xl p-5">
+            <div className="bg-card border border-white/10 rounded-2xl p-5">
               <h3 className="font-bold text-white mb-4 flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-primary" />
                 {t.confirm_add_calendar}
@@ -292,9 +292,9 @@ export default function Confirmation() {
             </div>
 
             {/* Wallet Passes */}
-            <div className="bg-[#14141C] border border-white/10 rounded-2xl p-5">
+            <div className="bg-card border border-white/10 rounded-2xl p-5">
               <h3 className="font-bold text-white mb-1 flex items-center gap-2">
-                <Ticket className="w-5 h-5 text-[#F5C542]" />
+                <Ticket className="w-5 h-5 text-primary" />
                 Save to Wallet
               </h3>
               <p className="text-white/70 text-xs mb-4">Add your ticket to your phone's wallet for easy door scanning — no internet needed at the venue</p>
@@ -335,7 +335,7 @@ export default function Confirmation() {
             </div>
 
             {/* Share */}
-            <div className="bg-[#14141C] border border-white/10 rounded-2xl p-5">
+            <div className="bg-card border border-white/10 rounded-2xl p-5">
               <h3 className="font-bold text-white mb-4 flex items-center gap-2">
                 <Share2 className="w-5 h-5 text-primary" />
                 {t.event_share}
@@ -371,7 +371,7 @@ export default function Confirmation() {
             )}
 
             {/* Order summary */}
-            <div className="bg-[#14141C] border border-white/10 rounded-2xl p-5">
+            <div className="bg-card border border-white/10 rounded-2xl p-5">
               <h3 className="font-bold text-white mb-3 text-sm">Order Summary</h3>
               {items.map((item) => (
                 <div key={item.id} className="flex justify-between text-sm py-1">

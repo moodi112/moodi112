@@ -75,7 +75,7 @@ export default function AdminCMS() {
 
   if (user?.role !== "admin") {
     return (
-      <div className="min-h-screen bg-[#0B0B0F] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Navigation />
         <p className="text-white/50">Access denied</p>
       </div>
@@ -83,13 +83,13 @@ export default function AdminCMS() {
   }
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#0B0B0F]">
+    <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-background">
       <Navigation />
       <div className="container pt-20 pb-16">
         <div className="flex gap-6 mt-6">
           {/* Sidebar */}
           <div className="w-56 shrink-0 hidden lg:block">
-            <div className="sticky top-24 bg-[#14141C] rounded-2xl border border-white/5 p-3">
+            <div className="sticky top-24 bg-card rounded-2xl border border-white/5 p-3">
               {[
                 { href: "/admin", icon: LayoutDashboard, label: t.admin_dashboard },
                 { href: "/admin/events", icon: Calendar, label: t.admin_events },
@@ -122,7 +122,7 @@ export default function AdminCMS() {
 
             <div className="space-y-6">
               {/* Hero Section */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-4">🏠 Hero Section</h2>
                 <p className="text-white/40 text-xs mb-4">This text appears on the homepage hero. The featured event is set by marking an event as "Featured" in the Events admin.</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -166,7 +166,7 @@ export default function AdminCMS() {
               </div>
 
               {/* Social Proof */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-4">⭐ Social Proof Section</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -190,7 +190,7 @@ export default function AdminCMS() {
               </div>
 
               {/* Announcement Banner */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-2">📢 Announcement Banner</h2>
                 <p className="text-white/40 text-xs mb-4">Leave empty to hide the banner. Appears at the top of the site.</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -217,7 +217,7 @@ export default function AdminCMS() {
               </div>
 
               {/* WhatsApp */}
-              <div className="bg-[#14141C] rounded-2xl p-6 border border-white/5">
+              <div className="bg-card rounded-2xl p-6 border border-white/5">
                 <h2 className="font-bold text-white mb-2">💬 WhatsApp Settings</h2>
                 <p className="text-white/40 text-xs mb-4">The WhatsApp number used for all support and reserve CTAs across the site.</p>
                 <div>
