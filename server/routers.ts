@@ -119,6 +119,9 @@ const eventsRouter = router({
       };
       const parsedEvent = {
         ...event,
+        // Sanitize on read as well as write: rows inserted by scripts bypass the admin form.
+        description: event.description ? sanitizeDescription(event.description) : event.description,
+        descriptionAr: event.descriptionAr ? sanitizeDescription(event.descriptionAr) : event.descriptionAr,
         galleryUrls: parseJsonField<string[]>(event.galleryUrls, []),
         artistLineup: parseLineup(parseJsonField<unknown[]>(event.artistLineup, []), event.slug),
         schedule: parseJsonField<any[]>(event.schedule, []),

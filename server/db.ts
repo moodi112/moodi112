@@ -147,8 +147,25 @@ export async function searchEvents(params: EventSearchParams): Promise<{ events:
   } else {
     conditions.push(or(eq(events.status, "upcoming"), eq(events.status, "live")));
   }
-  if (query) conditions.push(or(like(events.title, `%${query}%`), like(events.titleAr, `%${query}%`)));
-  if (category) conditions.push(sql`JSON_CONTAINS(COALESCE(${events.categories}, JSON_ARRAY(${events.category})), JSON_ARRAY(${category}))`);
+  if (query) {
+    const q = `%${query}%`;
+    conditions.push(or(
+      like(events.title, q), like(events.titleAr, q),
+      like(events.venueName, q), like(events.venueNameAr, q), like(events.city, q),
+    ));
+  }
+  if (category) {
+    // Older rows store categories double-encoded (a JSON string holding an
+    // array); unwrap those before matching. Also match the primary category.
+    conditions.push(or(
+      eq(events.category, category),
+      sql`JSON_CONTAINS(
+        CASE WHEN JSON_TYPE(${events.categories}) = 'STRING'
+             THEN CAST(JSON_UNQUOTE(${events.categories}) AS JSON)
+             ELSE ${events.categories} END,
+        JSON_ARRAY(${category}))`,
+    ));
+  }
   if (city) conditions.push(eq(events.city, city));
   if (venueId) conditions.push(eq(events.venueId, venueId));
   if (dateFrom) conditions.push(gte(events.date, dateFrom));

@@ -40,84 +40,51 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-arabic: "Noto Kufi Arabic", "Noto Sans Arabic", system-ui, sans-serif;
 }
 
-:root {
-  /* ─── Oman Events Dark Theme ─── */
-  --radius: 0.75rem;
-  /* Background: #0B0B0F */
-  --background: oklch(0.08 0.008 270);
-  /* Surface: #14141C */
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.11 0.012 270);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.13 0.012 270);
-  --popover-foreground: oklch(0.98 0 0);
-  /* Accent1: #00E5FF neon aqua */
-  --primary: oklch(0.82 0.18 195);
-  --primary-foreground: oklch(0.08 0.008 270);
-  --secondary: oklch(0.14 0.012 270);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.18 0.01 270);
-  --muted-foreground: oklch(0.65 0.01 270);
-  /* Accent2: #F5C542 gold */
-  --accent: oklch(0.78 0.14 85);
-  --accent-foreground: oklch(0.08 0.008 270);
-  /* Danger: #FF3B30 */
-  --destructive: oklch(0.62 0.22 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.22 0.01 270);
-  --input: oklch(0.18 0.01 270);
-  --ring: oklch(0.82 0.18 195);
-  --chart-1: oklch(0.82 0.18 195);
-  --chart-2: oklch(0.78 0.14 85);
-  --chart-3: oklch(0.62 0.22 25);
-  --chart-4: oklch(0.7 0.15 150);
-  --chart-5: oklch(0.65 0.18 300);
-  --sidebar: oklch(0.11 0.012 270);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.82 0.18 195);
-  --sidebar-primary-foreground: oklch(0.08 0.008 270);
-  --sidebar-accent: oklch(0.14 0.012 270);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.22 0.01 270);
-  --sidebar-ring: oklch(0.82 0.18 195);
-}
-
+/*
+ * Oman Events palette (approved redesign, Dec 2026). The site is always dark.
+ *   Night #0E0D12 page · Dusk #17161C cards · Line #2E2C35 borders
+ *   Frankincense gold #D4A93C actions/links · Sand #F4F1EA text · Haze #B9B4C2 secondary
+ */
+:root,
 .dark {
-  /* Same as :root — always dark */
-  --background: oklch(0.08 0.008 270);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.11 0.012 270);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.13 0.012 270);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.82 0.18 195);
-  --primary-foreground: oklch(0.08 0.008 270);
-  --secondary: oklch(0.14 0.012 270);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.18 0.01 270);
-  --muted-foreground: oklch(0.65 0.01 270);
-  --accent: oklch(0.78 0.14 85);
-  --accent-foreground: oklch(0.08 0.008 270);
-  --destructive: oklch(0.62 0.22 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.22 0.01 270);
-  --input: oklch(0.18 0.01 270);
-  --ring: oklch(0.82 0.18 195);
-  --chart-1: oklch(0.82 0.18 195);
-  --chart-2: oklch(0.78 0.14 85);
-  --chart-3: oklch(0.62 0.22 25);
-  --chart-4: oklch(0.7 0.15 150);
-  --chart-5: oklch(0.65 0.18 300);
-  --sidebar: oklch(0.11 0.012 270);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.82 0.18 195);
-  --sidebar-primary-foreground: oklch(0.08 0.008 270);
-  --sidebar-accent: oklch(0.14 0.012 270);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.22 0.01 270);
-  --sidebar-ring: oklch(0.82 0.18 195);
+  --radius: 1rem;
+  --background: #0e0d12;
+  --foreground: #f4f1ea;
+  --card: #17161c;
+  --card-foreground: #f4f1ea;
+  --popover: #1b1a21;
+  --popover-foreground: #f4f1ea;
+  --primary: #d4a93c;
+  --primary-foreground: #15130f;
+  --secondary: #1f1d25;
+  --secondary-foreground: #f4f1ea;
+  --muted: #1f1d25;
+  --muted-foreground: #b9b4c2;
+  --accent: #e8c25e;
+  --accent-foreground: #15130f;
+  --destructive: #e5484d;
+  --destructive-foreground: #f4f1ea;
+  --border: #2e2c35;
+  --input: #2e2c35;
+  --ring: #d4a93c;
+  --chart-1: #d4a93c;
+  --chart-2: #3fa7a0;
+  --chart-3: #e5484d;
+  --chart-4: #8f8aa0;
+  --chart-5: #c8553d;
+  --sidebar: #131218;
+  --sidebar-foreground: #f4f1ea;
+  --sidebar-primary: #d4a93c;
+  --sidebar-primary-foreground: #15130f;
+  --sidebar-accent: #1f1d25;
+  --sidebar-accent-foreground: #f4f1ea;
+  --sidebar-border: #2e2c35;
+  --sidebar-ring: #d4a93c;
 }
 
 @layer base {
@@ -125,7 +92,18 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  /* Arabic: one family for everything; Latin display tracking looks wrong in Kufi. */
+  html[lang="ar"] body,
+  html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4,
+  html[lang="ar"] .font-display {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -141,27 +119,19 @@
 }
 
 @layer utilities {
-  .text-gradient-aqua {
-    background: linear-gradient(135deg, #00E5FF, #0090FF);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .text-gradient-gold {
-    background: linear-gradient(135deg, #F5C542, #FF9500);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .glow-accent { box-shadow: 0 0 24px rgba(0, 229, 255, 0.45), 0 4px 16px rgba(0, 229, 255, 0.2); }
-  .glow-gold { box-shadow: 0 0 20px rgba(245, 197, 66, 0.3); }
+  /* Gradient text and glows were retired in the redesign; the class names stay
+     so existing markup keeps working, now as flat brand colour. */
+  .text-gradient-aqua,
+  .text-gradient-gold { color: var(--primary); }
+  .glow-accent,
+  .glow-gold { box-shadow: none; }
   /* Omani flag stripe: red | white | green — 3px top border on stat/feature cards */
   .flag-stripe {
     border-top: 3px solid transparent;
     border-image: linear-gradient(to right, #DB161B 33.3%, #FFFFFF 33.3% 66.6%, #007A3D 66.6%) 1;
   }
   .glass {
-    background: rgba(20, 20, 28, 0.85);
+    background: rgba(14, 13, 18, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -203,9 +173,9 @@
     display: inline-block;
   }
   .chip-new {
-    background: rgba(0, 229, 255, 0.15);
-    border: 1px solid rgba(0, 229, 255, 0.4);
-    color: #00E5FF;
+    background: rgba(63, 167, 160, 0.15);
+    border: 1px solid rgba(63, 167, 160, 0.45);
+    color: #6fd0c8;
     border-radius: 9999px;
     padding: 0.15rem 0.5rem;
     font-size: 0.65rem;
@@ -218,23 +188,19 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    background: rgba(0, 229, 255, 0.1);
-    border: 1px solid rgba(0, 229, 255, 0.25);
-    color: #00E5FF;
-    border-radius: 9999px;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.7rem;
-    font-weight: 700;
+    background: transparent;
+    border: 0;
+    color: var(--primary);
+    border-radius: 0;
+    padding: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
   }
-  .section-tag-gold {
-    background: rgba(245, 197, 66, 0.1);
-    border-color: rgba(245, 197, 66, 0.25);
-    color: #F5C542;
-  }
+  .section-tag-gold { color: var(--primary); }
   .whatsapp-btn {
-    background: linear-gradient(135deg, #25D366, #128C7E);
+    background: #1f9d55;
     color: white;
     border-radius: 9999px;
     display: inline-flex;
@@ -248,17 +214,16 @@
     box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
   }
   .event-card {
-    background: #14141C;
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.125rem;
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: border-color 0.2s ease, transform 0.2s ease;
     cursor: pointer;
   }
   .event-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(0, 229, 255, 0.3);
-    box-shadow: 0 8px 32px rgba(0, 229, 255, 0.12);
+    transform: translateY(-2px);
+    border-color: rgba(212, 169, 60, 0.45);
   }
   .event-card:hover .event-card-img {
     transform: scale(1.05);
@@ -267,25 +232,23 @@
     transition: transform 0.5s ease;
   }
   .tier-card {
-    background: #14141C;
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 1rem;
-    transition: all 0.25s ease;
+    transition: border-color 0.2s ease;
   }
   .tier-card:hover {
-    border-color: rgba(0, 229, 255, 0.4);
-    background: rgba(0, 229, 255, 0.04);
+    border-color: rgba(212, 169, 60, 0.45);
   }
   .tier-vip {
-    border-color: rgba(245, 197, 66, 0.3) !important;
-    background: linear-gradient(135deg, rgba(245, 197, 66, 0.05), rgba(20, 20, 28, 1)) !important;
+    border-color: rgba(212, 169, 60, 0.4) !important;
+    background: #1a1812 !important;
   }
   .tier-vip:hover {
-    border-color: rgba(245, 197, 66, 0.6) !important;
-    box-shadow: 0 4px 24px rgba(245, 197, 66, 0.2);
+    border-color: rgba(212, 169, 60, 0.7) !important;
   }
   .skeleton {
-    background: linear-gradient(90deg, #14141C 25%, #1e1e2a 50%, #14141C 75%);
+    background: linear-gradient(90deg, #17161c 25%, #1f1d25 50%, #17161c 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
     border-radius: 0.5rem;
@@ -403,7 +366,7 @@
 }
 
 .tiptap blockquote {
-  border-left: 3px solid oklch(0.82 0.18 195);
+  border-left: 3px solid var(--primary);
   padding-left: 1rem;
   margin: 0.6rem 0;
   color: rgba(255, 255, 255, 0.5);
@@ -426,21 +389,22 @@
 }
 
 .tiptap a {
-  color: oklch(0.82 0.18 195);
+  color: var(--primary);
   text-decoration: underline;
   cursor: pointer;
 }
 /* ─── Prototype styles (from index.html static design) ─────────────────────── */
 .hero-gradient {
-  background: linear-gradient(135deg, #dc2626, #b91c1c);
-  color: white;
+  background: var(--background);
+  color: var(--foreground);
+  border-bottom: 1px solid var(--border);
 }
 
 .event-card-card {
-  background: white;
-  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.125rem;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease;
 }
 

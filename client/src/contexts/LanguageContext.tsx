@@ -1183,13 +1183,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
+    // Fonts follow from html[lang] in index.css.
     document.documentElement.lang = language;
     document.documentElement.dir = isRTL ? "rtl" : "ltr";
-    if (isRTL) {
-      document.body.style.fontFamily = "'Noto Kufi Arabic', 'Noto Sans Arabic', system-ui, sans-serif";
-    } else {
-      document.body.style.fontFamily = "'Inter', system-ui, sans-serif";
-    }
   }, [language, isRTL]);
 
   return (

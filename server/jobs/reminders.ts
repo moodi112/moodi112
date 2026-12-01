@@ -184,7 +184,7 @@ async function sendReminder(db: Db, order: DueOrder): Promise<"sent" | "no-email
       title: `⏰ ${order.eventTitle} is tomorrow!`,
       body: `Your event starts ${eventDateStr}. Tap to view your tickets.`,
       icon: order.eventImageUrl ?? "/icons/icon-192.png",
-      badge: "/icons/badge-72.png",
+      badge: "/icons/icon-192.png",
       url: `/my-tickets`,
       tag: `reminder-${order.reference}`,
     });

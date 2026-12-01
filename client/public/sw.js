@@ -14,7 +14,8 @@
  *  - On failure: increments retry count (max 5), marks as "failed" after that
  */
 
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
+const APP_ICON = "/icons/icon-192.png";
 const SHELL_CACHE   = `oman-events-shell-${CACHE_VERSION}`;
 const API_CACHE     = `oman-events-api-${CACHE_VERSION}`;
 const ASSET_CACHE   = `oman-events-assets-${CACHE_VERSION}`;
@@ -305,7 +306,7 @@ async function replayPendingOrders() {
       // Show a push notification to confirm
       self.registration.showNotification("Tickets confirmed! 🎟️", {
         body: `Your tickets for "${order.payload.eventTitle}" are booked. Ref: ${result.reference}`,
-        icon: "https://d2xsxph8kpxj0f.cloudfront.net/310419663031558224/kmNyS2k4F8tEatxnqMcf9v/pwa-icon-192-XPwfgh74maVNRCZWFzwgFr.png",
+        icon: APP_ICON,
         tag:  `checkout-confirmed-${result.orderId}`,
         data: { url: `/my-tickets` },
       });
@@ -352,12 +353,8 @@ self.addEventListener("push", (event) => {
   const title = data.title || "OmanEvents";
   const options = {
     body: data.body || "You have an upcoming event!",
-    icon:
-      data.icon ||
-      "https://d2xsxph8kpxj0f.cloudfront.net/310419663031558224/kmNyS2k4F8tEatxnqMcf9v/pwa-icon-192-XPwfgh74maVNRCZWFzwgFr.png",
-    badge:
-      data.badge ||
-      "https://d2xsxph8kpxj0f.cloudfront.net/310419663031558224/kmNyS2k4F8tEatxnqMcf9v/pwa-icon-192-XPwfgh74maVNRCZWFzwgFr.png",
+    icon: data.icon || APP_ICON,
+    badge: data.badge || APP_ICON,
     tag: data.tag || "oman-events-notification",
     data: { url: data.url || "/my-tickets" },
     requireInteraction: false,

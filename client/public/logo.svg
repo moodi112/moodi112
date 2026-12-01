@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="40" viewBox="0 0 180 40" role="img" aria-label="Oman Events">
-  <text x="0" y="28" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="currentColor" letter-spacing="0.5">
-    <tspan fill="#C9A227">Oman</tspan><tspan fill="#ffffff" dx="4">Events</tspan>
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="32" viewBox="0 0 196 32" role="img" aria-label="Oman Events">
+  <path d="M2 31V14C2 7.4 7.4 2 14 2s12 5.4 12 12v17" fill="none" stroke="#D4A93C" stroke-width="3"/>
+  <path d="M9 31V16a5 5 0 0 1 10 0v15" fill="none" stroke="#D4A93C" stroke-width="3"/>
+  <text x="38" y="24" font-family="'Space Grotesk', Inter, system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.2" fill="#F4F1EA">Oman Events</text>
 </svg>
